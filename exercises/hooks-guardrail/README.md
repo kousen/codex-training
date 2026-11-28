@@ -105,14 +105,17 @@ codex
 If Codex asks whether to trust the project, say yes. Project-level hooks load
 only from trusted projects.
 
-Codex skips new or changed hooks until you review them. Open the hook browser:
+Codex skips new or changed hooks until you review them. At startup it shows a
+"Hooks need review" prompt. Choose **Continue without trusting** so you can see
+the hook browser yourself, then open it:
 
 ```
 /hooks
 ```
 
-Find the `PreToolUse` hook from `.codex/hooks.json`, read the command it will
-run, and trust it.
+The `PreToolUse` row shows one hook under **Review**. Press Enter on it, read
+the command it will run, and press `t` to trust it. The detail view should now
+say `Trust: Trusted`. Press Esc to return to the prompt.
 
 ## Step 4: Watch Codex Get Blocked
 
@@ -142,9 +145,11 @@ git push --dry-run origin main
    **without** a new `/hooks` prompt—trust is recorded against the hook
    *definition* in `.codex/hooks.json`, not the contents of the external script
    (an important security takeaway: protect hook scripts like executable code!).
-2. Now change `statusMessage` inside `.codex/hooks.json` and check `/hooks`
-   again. Because the hook definition itself changed, Codex requires a fresh
-   review before trusting it.
+2. Now change `statusMessage` inside `.codex/hooks.json`, then exit Codex and
+   start it again. Because the hook definition itself changed, the "Hooks need
+   review" prompt comes back. Codex reads `hooks.json` when a session starts,
+   so `/hooks` in the session you already had open still shows the old,
+   trusted definition.
 
 ## Success Criteria
 

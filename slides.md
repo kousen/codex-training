@@ -1229,18 +1229,33 @@ flowchart LR
     style B fill:#FFB6C1,stroke:#333,color:#000
 ```
 
+- The hook receives the pending call as JSON on stdin (`tool_name`, `tool_input.command`)
+- Exit `0` lets the call continue to the sandbox and approval checks
+- Exit `2` with a reason on stderr blocks it before it runs
+
+Treat hooks as a guardrail, not a complete enforcement boundary — sandbox and approval policies still do the real containment.
+
+---
+
+# Registering a PreToolUse Hook
+
 ```json
 {
   "hooks": {
-    "PreToolUse": [{
-      "matcher": "Bash",
-      "hooks": [{ "type": "command", "command": "python3 ~/.codex/hooks/block_force_push.py" }]
-    }]
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command",
+            "command": "python3 ~/.codex/hooks/block_force_push.py" }
+        ]
+      }
+    ]
   }
 }
 ```
 
-Treat hooks as a guardrail, not a complete enforcement boundary — sandbox and approval policies still do the real containment.
+Three levels: the **event**, a **matcher group** (here, shell commands), and the **handlers** that run when it matches.
 
 ---
 
@@ -1543,12 +1558,23 @@ server.registerTool('lookup_ticket', { inputSchema: { id: z.string() } }, async 
 await server.connect(new StdioServerTransport());
 ```
 
-Register it in `~/.codex/config.toml` (or `.codex/config.toml`):
+---
+
+# Registering a Custom MCP Server
+
+Add it to `~/.codex/config.toml`, or to `.codex/config.toml` for one project:
 
 ```toml
 [mcp_servers.custom]
 command = "node"
 args = ["./custom-mcp-server.js"]
+```
+
+Or from the command line:
+
+```bash
+codex mcp add custom -- node ./custom-mcp-server.js
+codex mcp list
 ```
 
 ---
@@ -1949,11 +1975,11 @@ backgroundSize: cover
 
 Each lab includes starter code, a prompt progression, a checklist, and stretch challenges:
 
-| Lab | Topic | Timebox | Workspace |
+| Lab | Topic | Timebox | Workspace in `exercises/` |
 | --- | --- | --- | --- |
-| **Lab 6** | Spring Boot 3 Task Management API | 60–90 min | `exercises/java-spring-boot/starter` |
-| **Lab 7** | React + TypeScript + Zod Registration Form | 45–60 min | `exercises/react-forms/starter` |
-| **Lab 8** | Multi-Language Event-Driven Microservices | 90–120 min | `exercises/microservices` |
+| **6** | Spring Boot 3 Task Management API | 60–90 min | `java-spring-boot/starter` |
+| **7** | React + TypeScript + Zod Registration Form | 45–60 min | `react-forms/starter` |
+| **8** | Multi-Language Event-Driven Microservices | 90–120 min | `microservices` |
 
 For Lab 7, build in `react-forms/starter/` and compare with the completed app in the parent directory.
 
@@ -2127,6 +2153,34 @@ codex resume --last            # Resume most recent session
 codex update                   # Update Codex CLI
 codex doctor                   # Diagnose install, config, auth, runtime
 ```
+
+---
+
+# Slash Commands (Reference)
+
+<div class="grid grid-cols-2 gap-10">
+<div>
+
+- `/status` - Session info and token usage
+- `/diff` - Review pending changes
+- `/review` - Review without editing
+- `/model` - Inspect or switch model
+- `/permissions` - Sandbox and approvals
+- `/config` - Search and change settings
+
+</div>
+<div>
+
+- `/fast` - Toggle fast/standard mode
+- `/presets` - Save and reuse prompts in ten slots
+- `/fork` and `/side` - Split work into separate threads
+- `/hooks` - Review, trust, or disable hooks
+- `/mcp`, `/skills`, `/plugins` - Inspect extensions
+
+</div>
+</div>
+
+`/help` lists everything your version supports.
 
 ---
 
