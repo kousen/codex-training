@@ -275,15 +275,15 @@ lsof -i :8080
 ### Python dependencies fail
 
 ```bash
-# Use virtual environment
-python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
+# Use virtual environment (use `python` on Windows PowerShell)
+python3 -m venv venv
+source venv/bin/activate  # or `.\venv\Scripts\Activate.ps1` on Windows PowerShell
 
 # Upgrade pip
-pip install --upgrade pip
+python -m pip install --upgrade pip
 
 # Install dependencies
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Docker containers won't start
@@ -293,11 +293,11 @@ pip install -r requirements.txt
 docker ps
 
 # Reset containers
-docker-compose down -v
-docker-compose up -d
+docker compose down -v
+docker compose up -d
 
 # Check logs
-docker-compose logs rabbitmq
+docker compose logs rabbitmq
 ```
 
 ### React tests fail

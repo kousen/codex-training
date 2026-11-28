@@ -7,9 +7,7 @@
     "build": "npm run type-check && vite build",
     "type-check": "tsc --noEmit",
     "preview": "vite preview",
-    "test": "vitest --passWithNoTests",
-    "test:coverage": "vitest --coverage --passWithNoTests",
-    "lint": "eslint src"
+    "test": "vitest --passWithNoTests"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

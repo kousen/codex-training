@@ -1,7 +1,9 @@
-# Lab 1: Spring Boot Task Management API
+# Lab 6: Spring Boot Task Management API
 
 ## Objective
 Use Codex to build a complete REST API for task management with Spring Boot.
+
+**Time:** 60–90 minutes (Take-Home)
 
 ## Requirements
 
@@ -13,12 +15,12 @@ Build a Spring Boot application that includes:
    - Priority enum: LOW, MEDIUM, HIGH
 
 2. **REST Endpoints**
-   - GET /api/tasks - List all tasks (with pagination)
-   - GET /api/tasks/{id} - Get single task
-   - POST /api/tasks - Create new task
-   - PUT /api/tasks/{id} - Update task
-   - DELETE /api/tasks/{id} - Delete task
-   - GET /api/tasks/search - Search by title or description
+   - GET /api/v1/tasks - List all tasks (with pagination)
+   - GET /api/v1/tasks/{id} - Get single task
+   - POST /api/v1/tasks - Create new task
+   - PUT /api/v1/tasks/{id} - Update task
+   - DELETE /api/v1/tasks/{id} - Delete task
+   - GET /api/v1/tasks/search - Search by title or description
 
 3. **Data Layer**
    - H2 in-memory database
@@ -123,11 +125,8 @@ Add caching, rate limiting, and basic security configuration
 # Run the application
 mvn spring-boot:run
 
-# Run tests
-mvn test
-
-# Check test coverage
-mvn jacoco:report
+# Run tests and generate coverage report
+mvn test jacoco:report
 
 # Access Swagger UI
 open http://localhost:8080/swagger-ui.html
@@ -139,29 +138,9 @@ curl -X POST http://localhost:8080/api/v1/tasks \
   -d '{"title":"Test Task","description":"Description","status":"TODO","priority":"HIGH"}'
 ```
 
-## Configuration Tips
+## Project Context (`AGENTS.md`)
 
-Create an AGENTS.md file in the project root:
-
-```markdown
-# Task Management API
-
-## Tech Stack
-- Spring Boot 3.2
-- Java 17
-- H2 Database
-- Spring Data JPA
-- Spring Validation
-- SpringDoc OpenAPI
-
-## Conventions
-- RESTful API design
-- DTOs for request/response
-- Service layer for business logic
-- Repository pattern for data access
-- Global exception handling
-- Comprehensive testing
-
-## Current Focus
-Building CRUD operations for task management with proper validation and error handling.
-```
+An `AGENTS.md` file is already included in `exercises/java-spring-boot/AGENTS.md`
+with the tech stack, API conventions, business rules, and testing strategy.
+Codex loads it automatically when you run from `exercises/java-spring-boot/starter/`.
+Review and customize it as your implementation evolves.

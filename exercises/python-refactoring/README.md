@@ -1,62 +1,91 @@
-# Lab 2: Refactor a JSON Loader
+# Lab 2: Refactor a Legacy JSON Processor
 
-**45–60 minutes.** Use a characterization test to record what a legacy function
-does today. Then ask Codex to improve how it opens and reads a file. The same
-test must pass before and after the edit.
+**30–40 minutes.** Practice using `AGENTS.md` to steer Codex, write
+characterization tests to lock down current behavior, and refactor a legacy
+module safely while keeping the same tests green.
 
-## 1. Run the starter (10 minutes)
+## 1. Run the starter (5–10 minutes)
 
-From the repository root, run:
+From the repository root, run (on Windows PowerShell, use `python` instead of `python3`):
 
 ```bash
 cd exercises/python-refactoring/starter
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -c "from legacy_processor import load_and_process; print(load_and_process('sample_data.json', 'filter'))"
 ```
 
-Open `sample_data.json` and compare the three inputs to the output. You should
-get Ada (ID 1) and Lin (ID 3), in that order, with their original fields.
-Grace is inactive. This command exercises the loader directly. The module’s
-legacy `main()` expects a separate file under `/tmp`.
+Open `sample_data.json` and `legacy_processor.py`. Compare the three input
+records to the output: you should get Ada (ID 1) and Lin (ID 3), in that order,
+with their original fields (Grace is inactive). Notice three classic legacy
+smells in `legacy_processor.py`:
 
-## 2. Capture the current behavior (10–15 minutes)
+- `load_and_process` and `save_results` call `open()`/`close()` manually (leaking handles on exceptions).
+- `load_and_process` uses a bare `except:` that swallows every error silently.
+- `process(..., 'transform')` mutates the caller's input dictionaries in place.
 
-Start `codex` in `starter/`. Ask:
+(The module’s legacy `main()` expects a separate file under `/tmp`; we exercise
+the library functions directly.)
+
+## 2. Update AGENTS.md and capture current behavior (10 minutes)
+
+Open `exercises/python-refactoring/AGENTS.md` (one level up from `starter/`).
+Add one explicit convention under a `## Refactoring Rules` section:
+
+```markdown
+## Refactoring Rules
+- Always use context managers (`with open(...)`) for file I/O.
+- Never mutate caller-provided input dictionaries in `process()`.
+- Avoid bare `except:` clauses; catch specific exceptions.
+```
+
+Now start `codex` in `starter/` (Codex walks upward and loads the updated
+`AGENTS.md` automatically). Ask:
 
 ```text
 Read the lab AGENTS.md, legacy_processor.py, and sample_data.json.
-Write pytest tests for load_and_process. Assert the two full records
-returned by filter, in order. Also capture what the loader returns
-for a missing file and malformed JSON. Only edit the tests in this step.
+Write pytest characterization tests for load_and_process and process:
+1. Assert the two full records returned by load_and_process(..., 'filter'), in order.
+2. Capture what load_and_process returns for a missing file and for malformed JSON.
+3. Capture what process(..., 'transform') returns for a sample list of dicts.
+Only edit the tests in this step.
 ```
 
 Run `python -m pytest -q`. Read the assertions before continuing. Both error
 cases currently return an empty list. Would a test that checked only the
 number of records catch an accidental change to a name or the output order?
 
-## 3. Refactor the loader (15–20 minutes)
+## 3. Refactor safely and verify the diff (15 minutes)
+
+Now ask Codex to apply the rules you put in `AGENTS.md`:
 
 ```text
-Refactor load_and_process so the file closes even if JSON parsing fails.
-Keep the function signature and its existing results. Leave the processing
-modes and other functions alone. Explain the scope of the change first.
+Refactor load_and_process, save_results, and process in legacy_processor.py
+following AGENTS.md:
+- Use context managers so files always close, even when JSON parsing fails.
+- Replace the bare except in load_and_process with specific exceptions while
+  keeping the existing empty-list return on missing files or invalid JSON.
+- Update process(..., 'transform') so it returns new dicts instead of mutating
+  the caller's input dicts.
+Keep all function signatures and processing modes working. Explain the scope first.
 ```
 
-Run the same tests. Inspect `/diff` and check the exception path as well as
-the normal path. If Codex changes a test to make the refactor pass, ask it to
-explain the behavior change and restore the original assertion.
+Run `python -m pytest -q` again—all characterization tests must still pass
+without edits! Then add one new test proving that `process(records, 'transform')`
+leaves `records` unmutated. Inspect `/diff` and check both the normal path and
+the exception path.
 
-## 4. Review with a partner (10–15 minutes)
+## 4. Review with a partner (5–10 minutes)
 
-Show the input, the test that captures the output, and the change that closes
-the file on error. Name one behavior you preserved that you might choose to
-change in a separate task. Keep this directory for the Context7 lab.
+Show the rule you added to `AGENTS.md`, the characterization tests, and `/diff`.
+Name one legacy behavior you preserved (such as returning `[]` on malformed JSON)
+that you might choose to change in a separate, explicit task. Keep this
+directory for **Lab 5** (Context7).
 
 ## Take-home extensions
 
-Choose one goal for a separate change: add type checking to the processor,
-document its public functions with Sphinx, or package it with a
+Choose one goal for a separate change: add type annotations and `mypy` checking,
+document public functions with Sphinx, or package the module with a
 `pyproject.toml`. Decide how you will verify that change before asking Codex
 to implement it.

@@ -14,9 +14,9 @@ Building a distributed e-commerce order processing system using microservices ar
 
 ## Services & Technologies
 
-### 1. Auth Service (Node.js/TypeScript)
+### 1. Auth Service (Node.js/JavaScript)
 - **Purpose**: Authentication and user management
-- **Stack**: Express.js, TypeScript, Prisma, JWT
+- **Stack**: Express.js, JavaScript, `pg`, `jsonwebtoken`, `bcrypt`, `amqplib`
 - **Database**: PostgreSQL
 - **Responsibilities**:
   - User registration/login
@@ -26,7 +26,7 @@ Building a distributed e-commerce order processing system using microservices ar
 
 ### 2. Order Service (Python/FastAPI)
 - **Purpose**: Order processing and management
-- **Stack**: FastAPI, SQLAlchemy, Pydantic, Celery
+- **Stack**: FastAPI, SQLAlchemy, Pydantic, `aio-pika` (RabbitMQ)
 - **Database**: PostgreSQL
 - **Responsibilities**:
   - Order CRUD operations
@@ -36,7 +36,7 @@ Building a distributed e-commerce order processing system using microservices ar
 
 ### 3. Notification Service (Go)
 - **Purpose**: Multi-channel notifications
-- **Stack**: Gin, AMQP, Redis, Templates
+- **Stack**: Gin, AMQP, Redis, Templates (starter `go.mod` uses legacy `streadway/amqp` and `go-redis/v8`; migrating to `github.com/rabbitmq/amqp091-go` and `github.com/redis/go-redis/v9` is a great Codex modernization task)
 - **Cache**: Redis
 - **Responsibilities**:
   - Email notifications
@@ -69,7 +69,6 @@ Building a distributed e-commerce order processing system using microservices ar
 2. Order Service publishes "OrderCreated" event
 3. Notification Service consumes event → Sends email
 4. Analytics Service consumes event → Updates metrics
-5. Inventory Service consumes event → Updates stock
 
 ## Message Queue Design
 

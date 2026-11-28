@@ -1,7 +1,13 @@
-# Lab 4: Event-Driven Microservices Architecture
+# Lab 8: Event-Driven Microservices Architecture
 
 ## Objective
 Use Codex to build a complete microservices system with multiple languages, message queues, and Docker orchestration.
+
+**Time:** 90–120 minutes (Take-Home)
+
+Work directly in `exercises/microservices/`, which already contains
+`docker-compose.yml` and starter skeletons for `auth-service/`,
+`order-service/`, `notification-service/`, and `analytics-service/`.
 
 ## System Overview
 
@@ -216,7 +222,6 @@ The starter `docker-compose.yml` provides infrastructure only (RabbitMQ, Postgre
 
 ```yaml
 # Target configuration (what you'll build toward)
-version: '3.8'
 services:
   # Infrastructure (provided in starter)
   rabbitmq:
@@ -282,8 +287,8 @@ services:
 ## Testing the System
 
 ```bash
-# Start all services
-docker-compose up -d
+# Start infrastructure services
+docker compose up -d
 
 # Install dependencies in each service
 cd auth-service && npm install && cd ..
@@ -292,7 +297,7 @@ cd notification-service && go mod download && go test ./... && cd ..
 cd analytics-service && mvn test && cd ..
 
 # Check the infrastructure services
-docker-compose ps
+docker compose ps
 
 # Create a user
 curl -X POST http://localhost/api/auth/register \
@@ -309,10 +314,10 @@ curl -X POST http://localhost/api/orders \
 curl http://localhost/api/analytics/orders/daily
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Stop services
-docker-compose down
+docker compose down
 ```
 
 ## Monitoring URLs

@@ -26,16 +26,16 @@ This 5-hour hands-on workshop covers installation, authentication, safe agent wo
 
 ```
 codex-training/
-├── slides.md                     # Slidev presentation (about 150 slides)
+├── slides.md                     # Slidev presentation (about 130 slides)
 ├── exercises/                    # Hands-on labs with starter code
-│   ├── plan-mode-warmup/        # Lab 0: Plan mode and steering warm-up
-│   ├── java-spring-boot/        # Lab 1: Spring Boot REST API
-│   ├── python-refactoring/      # Lab 2: Legacy code refactoring
-│   ├── react-forms/             # Lab 3: React TypeScript forms
-│   ├── microservices/           # Lab 4: Multi-language microservices
-│   ├── skills-creation/         # Lab 5: Create custom Codex skills
-│   ├── mcp-context7/            # Lab 6: Connect current docs through MCP
-│   └── hooks-guardrail/         # Lab 7: Block force pushes with a PreToolUse hook
+│   ├── plan-mode-warmup/        # Lab 1: Plan mode and steering warm-up (in class)
+│   ├── python-refactoring/      # Lab 2: Legacy code refactoring (in class)
+│   ├── skills-creation/         # Lab 3: Create custom Codex skills (in class)
+│   ├── hooks-guardrail/         # Lab 4: Block force pushes with a PreToolUse hook (in class)
+│   ├── mcp-context7/            # Lab 5: Connect current docs through MCP (in class)
+│   ├── java-spring-boot/        # Lab 6: Spring Boot REST API (take-home)
+│   ├── react-forms/             # Lab 7: React TypeScript forms (take-home)
+│   └── microservices/           # Lab 8: Multi-language microservices (take-home)
 ├── config-examples/              # Sample configurations
 │   ├── basic-config.toml        # Minimal setup for beginners
 │   └── advanced-config.toml     # Full features with MCP, profiles
@@ -108,75 +108,75 @@ Every push to `main` that touches `slides.md` rebuilds the deck twice, via the w
 
 ## Exercises
 
-The five-hour workshop runs Labs 0, 2, 5, 7 and 6 in class (120–150 minutes of lab time). Start Lab 0 immediately after “Starting Codex” and return to the plan after the permissions discussion. Cloud, enterprise policy, and troubleshooting slides are available for Q&A. Labs 1, 3 and 4 are take-home practice.
+The five-hour workshop runs **Labs 1–5** in class (about 2 hours of lab time). Start Lab 1 immediately after “Starting Codex” and return to the plan after the permissions discussion. Cloud, enterprise policy, and troubleshooting slides are available for Q&A. **Labs 6–8** are take-home practice.
 
-### Lab 0: Planning and Steering Warm-Up
+### Lab 1: Planning and Steering Warm-Up (In Class)
 Learn the current Codex interaction model before the larger labs:
 - Ask Codex to propose a plan before editing
 - Steer an in-flight task with follow-up messages
 - Inspect permissions, model choice, and diffs with slash commands
 
-**Time**: 15-20 minutes
+**Time**: 15–20 minutes
 
-### Lab 1: Spring Boot REST API
+### Lab 2: Python Code Refactoring (In Class)
+Refactor the legacy JSON processor in `python-refactoring/starter/`:
+
+- Add a project rule to `AGENTS.md` and run the supplied JSON fixture
+- Capture current behavior in pytest before editing
+- Refactor file handling, exception handling, and in-place dict mutation while keeping tests green
+
+**Time**: 30–40 minutes
+
+### Lab 3: Skills Creation (In Class)
+Create a custom Codex skill using `$skill-creator`:
+- SKILL.md format with YAML frontmatter
+- Conventional commit message generator
+- Team sharing via repository
+
+**Time**: 25–30 minutes
+
+### Lab 4: Hooks Guardrail (In Class)
+Write a `PreToolUse` hook that blocks `git push --force`:
+- Test the hook script by hand with a sample event
+- Review and trust the hook with `/hooks`
+- Watch Codex get blocked, then verify what `/hooks` trust actually tracks
+
+**Time**: 15–20 minutes
+
+### Lab 5: MCP Servers with Context7 (In Class)
+Connect Codex to current library documentation:
+- Add Context7 as an MCP server
+- Inspect configured MCP tools
+- Use Context7 to look up pytest `tmp_path` for the Lab 2 loader and contrast with Zod v4 live docs
+
+**Time**: 15–20 minutes
+
+### Lab 6: Spring Boot REST API (Take-Home)
 Build a complete task management API with Spring Boot, including:
 - CRUD operations with validation
 - H2 database integration
 - OpenAPI documentation
 - Comprehensive test suite
 
-**Time**: 60-90 minutes
+**Time**: 60–90 minutes
 
-### Lab 2: Python Code Refactoring
-Refactor the JSON loader in `python-refactoring/starter/`:
-
-- Run the supplied JSON fixture and inspect the filtered records
-- Capture the behavior in pytest before editing the loader
-- Improve file handling, rerun the same tests, and inspect the diff
-
-**Time**: 45-60 minutes
-
-### Lab 3: React TypeScript Forms
+### Lab 7: React TypeScript Forms (Take-Home)
 Create a production-ready registration form with:
-- React Hook Form + Zod validation
+- React Hook Form + Zod v4 validation
 - Accessibility compliance
 - Multi-step workflow
 - Full test coverage
 
-**Time**: 45-60 minutes
+**Time**: 45–60 minutes
 
-### Lab 4: Microservices Architecture
+### Lab 8: Microservices Architecture (Take-Home)
 Build an event-driven microservices system with:
 - Multiple languages (Node.js, Python, Go, Java)
 - RabbitMQ message queue
 - Docker orchestration
 - API gateway
 
-**Time**: 90-120 minutes
-
-### Lab 5: Skills Creation
-Create a custom Codex skill using `$skill-creator`:
-- SKILL.md format with YAML frontmatter
-- Conventional commit message generator
-- Team sharing via repository
-
-**Time**: 30 minutes
-
-### Lab 6: MCP Servers with Context7
-Connect Codex to current library documentation:
-- Add Context7 as an MCP server
-- Inspect configured MCP tools
-- Use the pytest documentation for `tmp_path` to test the Lab 2 loader with a new JSON file
-
-**Time**: 15-20 minutes
-
-### Lab 7: Hooks Guardrail
-Write a `PreToolUse` hook that blocks `git push --force`:
-- Test the hook script by hand with a sample event
-- Review and trust the hook with `/hooks`
-- Watch Codex get blocked, then extend the rule
-
-**Time**: 15-20 minutes
+**Time**: 90–120 minutes
 
 ## Key Codex Features Covered
 
@@ -197,7 +197,7 @@ Write a `PreToolUse` hook that blocks `git push --force`:
 ### Advanced Features
 - ✅ Model Context Protocol (MCP)
 - ✅ OpenAI models plus local OSS providers through Ollama or LM Studio
-- ✅ Running as MCP server
+- ✅ Headless integration from other tools (`codex exec` / `codex review`)
 - ✅ Codex App, IDE extensions, and Codex Cloud workflows
 - ✅ CI/CD integration
 - ✅ Non-interactive execution
@@ -300,4 +300,4 @@ This training material is licensed under the MIT License. See [LICENSE](./LICENS
 
 ---
 
-**Ready to start?** Navigate to the [exercises](./exercises/) directory and begin with Lab 0!
+**Ready to start?** Navigate to the [exercises](./exercises/) directory and begin with Lab 1!

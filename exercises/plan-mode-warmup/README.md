@@ -1,4 +1,4 @@
-# Lab 0: Planning, Steering, and Permissions Warm-Up
+# Lab 1: Planning, Steering, and Permissions Warm-Up
 
 ## Objective
 
@@ -14,11 +14,11 @@ permissions, and verify the resulting code.
 cd exercises/plan-mode-warmup/starter
 ```
 
-Set up Python and pytest before class:
+Set up Python and pytest before class (on Windows PowerShell, use `python` instead of `python3`):
 
 ```bash
-python --version   # 3.11+
-python -m venv venv
+python3 --version   # 3.11+
+python3 -m venv venv
 source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
 python -m pip install pytest
 ```
@@ -73,6 +73,7 @@ incorrectly.
 Before approving the plan, check:
 
 - Does it address both bugs?
+- Does it clarify ambiguous behavior (for example, what `remove_item` returns when an item is missing, or how `apply_discount` handles out-of-range percentages)?
 - Does it mention the right files?
 - Does it include verification?
 - Is the scope small enough for this lab?
@@ -103,12 +104,14 @@ Also add a test for generate_report with an empty inventory.
 ```
 
 Observe how Codex incorporates the new guidance into the current task or the
-next step in the conversation.
+next step in the conversation. (If Codex finishes adding the first two tests
+before you can send the follow-up, send it as the next turn—fast models often
+complete tiny edits in a few seconds.)
 
 Run the tests:
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
 
 If any test fails, ask Codex to diagnose and fix the failure.

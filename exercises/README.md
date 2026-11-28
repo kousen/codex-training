@@ -4,70 +4,44 @@ This directory contains hands-on exercises for learning OpenAI Codex.
 
 ## Available Exercises
 
-### Lab 0: Planning and Steering Warm-Up
-- [`plan-mode-warmup/`](./plan-mode-warmup/) - Learn planning, steering, permissions, and key slash commands (15 min)
+### In Class (about 2 hours total)
 
-### Lab 1: Generate from Scratch
-- [`java-spring-boot/`](./java-spring-boot/) - Build a complete REST API with Spring Boot
+1. **Lab 1: Planning and Steering Warm-Up** — [`plan-mode-warmup/`](./plan-mode-warmup/) — Plan, steer, inspect permissions, and use key slash commands (15–20 min)
+2. **Lab 2: Refactor Legacy Code** — [`python-refactoring/`](./python-refactoring/) — Add an `AGENTS.md` rule, write characterization tests, and refactor safely (30–40 min)
+3. **Lab 3: Agent Skills** — [`skills-creation/`](./skills-creation/) — Create a custom Codex skill for conventional commits (25–30 min)
+4. **Lab 4: Hooks Guardrail** — [`hooks-guardrail/`](./hooks-guardrail/) — Block force pushes with a `PreToolUse` hook (15–20 min)
+5. **Lab 5: MCP Servers** — [`mcp-context7/`](./mcp-context7/) — Connect Codex to live library documentation via Context7 (15–20 min)
 
-### Lab 2: Refactor Existing Code
-- [`python-refactoring/`](./python-refactoring/) - Improve legacy Python code quality
+### Take-Home Practice
 
-### Lab 3: Frontend Development
-- [`react-forms/`](./react-forms/) - Build production-ready React TypeScript forms
-
-### Lab 4: Multi-Language Projects
-- [`microservices/`](./microservices/) - Build an event-driven microservices architecture
-
-### Lab 5: Agent Skills
-- [`skills-creation/`](./skills-creation/) - Create a custom Codex skill for commit messages
-
-### Lab 6: MCP Servers
-- [`mcp-context7/`](./mcp-context7/) - Connect Codex to live library documentation via MCP
-
-### Lab 7: Hooks
-- [`hooks-guardrail/`](./hooks-guardrail/) - Block force pushes with a `PreToolUse` hook (15 min)
+6. **Lab 6: Spring Boot REST API** — [`java-spring-boot/`](./java-spring-boot/) — Build a complete REST API with Spring Boot (60–90 min)
+7. **Lab 7: React TypeScript Forms** — [`react-forms/`](./react-forms/) — Build a production-ready registration form in `react-forms/starter/` (45–60 min)
+8. **Lab 8: Multi-Language Microservices** — [`microservices/`](./microservices/) — Build an event-driven microservices architecture (90–120 min)
 
 ## Getting Started
 
 Each exercise directory contains:
 - `README.md` - Exercise instructions and Codex prompt progression
-- [`starter/`](./starter/) - Initial code to work with (most exercises)
+- `starter/` - Initial code to work with (where applicable; Lab 8 skeletons live directly in `microservices/`)
 - `AGENTS.md` - Project context for Codex (most exercises)
 
-Note: These are hands-on exercises where you build the solution using Codex. For Lab 3, work in `react-forms/starter/`. The parent directory contains a completed example.
-
-## Recommended Order
-
-In class (120–150 minutes of the five-hour workshop):
-
-1. **Lab 0** - Planning and Steering Warm-Up (interaction model, 15-20 min)
-2. **Lab 2** - Python Refactoring (code improvement, 45-60 min)
-3. **Lab 5** - Skills Creation (extending Codex, 30 min)
-4. **Lab 7** - Hooks Guardrail (lifecycle hooks, 15-20 min)
-5. **Lab 6** - MCP Servers (connecting external data sources, 15-20 min)
-
-Take-home practice:
-
-- **Lab 1** - Java Spring Boot (generation, 60-90 min)
-- **Lab 3** - React Forms (frontend development, 45-60 min)
-- **Lab 4** - Microservices (multi-language, advanced, 90-120 min)
+Note: These are hands-on exercises where you build the solution using Codex. For Lab 7, work in `react-forms/starter/` (which has its own `AGENTS.md`); the parent directory contains a completed Jest reference app.
 
 ## Using Codex for Exercises
 
 ### Basic Workflow
 
 ```bash
-# Navigate to exercise directory
-cd java-spring-boot
+# Navigate to the first lab's starter directory
+cd plan-mode-warmup/starter
 
-# Review the AGENTS.md file
-cat AGENTS.md
+# Review the AGENTS.md file in the lab folder
+cat ../AGENTS.md
 
 # Start Codex
 codex
 
-# Follow exercise instructions
+# Follow the exercise README instructions
 ```
 
 ### Tips for Success

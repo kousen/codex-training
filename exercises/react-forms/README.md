@@ -1,11 +1,14 @@
-# Lab 3: React TypeScript Registration Form
+# Lab 7: React TypeScript Registration Form
 
 ## Objective
 Use Codex to build a production-ready registration form with React, TypeScript, and modern form handling.
 
+**Time:** 45–60 minutes (Take-Home)
+
 From the repository root, run `cd exercises/react-forms/starter` and follow the
 [starter quick start](starter/README.md). The parent directory contains a
-completed example with a separate package and test suite.
+completed example with a separate package and Jest test suite (`starter/` has
+its own `AGENTS.md` targeting Vite + Vitest).
 
 ## Requirements
 
@@ -53,7 +56,8 @@ Build a registration system that includes:
 
 ### Step 1: Project Setup
 ```
-Run the existing Vite starter and check the placeholder form. Configure ESLint, Prettier, and Tailwind CSS in the starter.
+Run the existing Vite starter and check the placeholder form. Configure ESLint
+(including an npm run lint script), Prettier, and Tailwind CSS in the starter.
 ```
 
 ### Step 2: Form Schema
@@ -94,7 +98,8 @@ Implement form state persistence with Context API and local storage
 
 ### Step 9: Testing Suite
 ```
-Add Vitest unit, integration, and accessibility tests. Configure the matching coverage provider for npm run test:coverage.
+Add Vitest unit, integration, and accessibility tests. Install @vitest/coverage-v8
+and add a test:coverage script to package.json.
 ```
 
 ### Step 10: Browser Verification
@@ -197,17 +202,15 @@ npm run dev
 # Type checking
 npm run type-check
 
-# Linting
-npm run lint
-
 # Unit tests
 npm run test
 
-# Coverage
-npm run test:coverage
-
 # Build
 npm run build
+
+# Available after configuring ESLint (Step 1) and coverage (Step 9):
+npm run lint
+npm run test:coverage
 ```
 
 ## Browser Verification

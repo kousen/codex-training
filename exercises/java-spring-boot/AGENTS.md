@@ -11,7 +11,7 @@ Building a production-ready REST API for task management using Spring Boot.
 - **ORM**: Spring Data JPA
 - **Validation**: Jakarta Bean Validation
 - **Documentation**: SpringDoc OpenAPI 3.0
-- **Testing**: JUnit 5, Mockito, AssertJ, REST Assured
+- **Testing**: JUnit 5, Mockito, AssertJ, MockMvc (`spring-boot-starter-test`)
 
 ## Project Structure
 ```

@@ -1,20 +1,26 @@
-#!/bin/bash
-# Example script showing how to use arguments with Codex prompts
+#!/usr/bin/env bash
+set -euo pipefail
 
+# Example script showing how to parameterize a read-only Codex review.
+# For reviewing Git diffs directly, prefer `codex review --uncommitted` or
+# `codex review --base main`.
+#
 # Usage: ./review-file.sh <file> <focus-area>
 # Example: ./review-file.sh UserService.java security
 
-FILE=$1
-FOCUS=$2
+FILE="${1:-}"
+FOCUS="${2:-}"
 
 if [ -z "$FILE" ] || [ -z "$FOCUS" ]; then
-    echo "Usage: $0 <file> <focus-area>"
-    echo "Example: $0 UserService.java security"
+    echo "Usage: $0 <file> <focus-area>" >&2
+    echo "Example: $0 UserService.java security" >&2
     exit 1
 fi
 
-# Create temporary prompt with substituted values
-cat > /tmp/review-prompt.md << EOF
+PROMPT_FILE="$(mktemp)"
+trap 'rm -f "$PROMPT_FILE"' EXIT
+
+cat > "$PROMPT_FILE" << EOF
 Review the file ${FILE} focusing on ${FOCUS}:
 
 ## Specific checks for ${FOCUS}:
@@ -27,12 +33,8 @@ Review the file ${FILE} focusing on ${FOCUS}:
 - Suggest code improvements
 - Rate overall code quality (1-10)
 
-Please provide specific line numbers and code examples for any issues found.
+Provide specific line numbers and code examples for any issues found.
 EOF
 
-# Execute the review
 echo "Reviewing ${FILE} with focus on ${FOCUS}..."
-codex exec "$(cat /tmp/review-prompt.md)"
-
-# Clean up
-rm /tmp/review-prompt.md
+codex exec --sandbox read-only < "$PROMPT_FILE"

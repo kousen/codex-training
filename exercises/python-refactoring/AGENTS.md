@@ -1,14 +1,14 @@
 # JSON processor refactoring lab
 
 Work in `starter/` with Python 3.11+ and pytest. The exercise covers
-`load_and_process` in `legacy_processor.py`. The file also contains
-`process`, `save_results`, and a legacy `main` that uses hardcoded paths.
+`legacy_processor.py` (`load_and_process`, `process`, and `save_results`). The
+file also contains a legacy `main` that uses hardcoded `/tmp` paths.
 
-Students establish the behavior before asking for edits. Use
-`sample_data.json` to test which records survive filtering and in what order.
-Cover the loader’s empty-list result for a missing file and malformed JSON.
-Keep existing function signatures, keyword arguments, and processing modes
-working. Limit the in-class refactor to the loader and its tests.
+Students establish current behavior with characterization tests before asking
+for edits. Use `sample_data.json` to test which records survive filtering and
+in what order, cover the loader’s empty-list result for missing files and
+malformed JSON, and cover `process(..., 'transform')`. Keep existing function
+signatures, parameter names, and processing modes working.
 
 Run `python -m pytest -q` from `starter/` before and after the refactor.
 Documentation, packaging, and additional quality tools are take-home extensions.

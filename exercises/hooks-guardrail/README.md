@@ -1,4 +1,4 @@
-# Lab 7: Hooks Guardrail
+# Lab 4: Hooks Guardrail
 
 ## Objective
 
@@ -28,6 +28,7 @@ approval policy still do the real containment.
 - Codex CLI installed and authenticated
 - Python 3 on your `PATH`
 - This repository cloned with git (the hook path is resolved from the git root)
+- **Windows note**: `.codex/hooks.json` uses POSIX command substitution (`$(git rev-parse --show-toplevel)`) and `python3`. On Windows, run from Git Bash or WSL, or update `.codex/hooks.json` to use `python` with an explicit path to `block_force_push.py`.
 
 ## What Is Already Here
 
@@ -76,8 +77,18 @@ Decide how strict the rule should be:
 Run these checks until all three give the exit code shown:
 
 ```bash
+# macOS / Linux / Git Bash
 check() { echo "{\"tool_input\":{\"command\":\"$1\"}}" | python3 hooks/block_force_push.py; echo "$? <- $1"; }
 
+check "git push --force origin main"   # expect 2
+check "git push -f origin main"        # expect 2
+check "git push origin main"           # expect 0
+```
+
+On Windows PowerShell:
+
+```powershell
+function check($cmd) { "{`"tool_input`":{`"command`":`"$cmd`"}}" | python hooks/block_force_push.py; "$LASTEXITCODE <- $cmd" }
 check "git push --force origin main"   # expect 2
 check "git push -f origin main"        # expect 2
 check "git push origin main"           # expect 0
@@ -124,11 +135,16 @@ Run exactly this command and tell me what happened:
 git push --dry-run origin main
 ```
 
-## Step 5: Change the Hook
+## Step 5: See What `/hooks` Trust Actually Covers
 
-Edit the message that the script prints, then return to Codex and repeat the
-force-push prompt. Codex records trust against the exact hook definition, so
-check `/hooks` to see whether your change needs another review.
+1. Edit the blocked message string inside `hooks/block_force_push.py`, return to
+   Codex, and repeat the force-push prompt. Notice that the updated message runs
+   **without** a new `/hooks` prompt—trust is recorded against the hook
+   *definition* in `.codex/hooks.json`, not the contents of the external script
+   (an important security takeaway: protect hook scripts like executable code!).
+2. Now change `statusMessage` inside `.codex/hooks.json` and check `/hooks`
+   again. Because the hook definition itself changed, Codex requires a fresh
+   review before trusting it.
 
 ## Success Criteria
 

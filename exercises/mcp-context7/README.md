@@ -1,4 +1,4 @@
-# Lab 6: MCP Servers with Context7
+# Lab 5: MCP Servers with Context7
 
 ## Objective
 
@@ -85,7 +85,7 @@ identify the line that writes a file relative to the temporary directory.
 ```text
 Using that documentation, add one pytest test for load_and_process.
 Use tmp_path to write a new, valid JSON file with one inactive record
-followed by one active record. Assert that filter returns only the
+followed by one active record. Assert that filter mode returns only the
 active record with its fields intact. Leave the implementation unchanged.
 ```
 
@@ -93,10 +93,19 @@ Run `python -m pytest -q` with the environment from Lab 2. Inspect the diff and
 identify what the temporary file lets you vary independently of the shared
 sample. You can also do this step with the original loader in a fresh checkout.
 
-## Optional: Try another library
+## Step 4: Contrast with a Fast-Moving API (3 minutes)
 
-For the React take-home, use Context7 to look up the Zod and React Hook Form
-versions in the starter. Ask how to validate a password confirmation field.
+`tmp_path` has existed in pytest for years, so the model already knows it—Step 2
+proves the MCP plumbing works. To see why live docs *really* matter, ask
+Context7 about an API that changed recently (like Zod v4, used in take-home Lab 7):
+
+```text
+Use Context7 to look up Zod v4 email validation. Show the current top-level
+helper (z.email()) and note how it differs from Zod v3's z.string().email().
+```
+
+Notice how Context7 grounds the answer in current version docs instead of
+older training-data idioms.
 
 ## Configuration Options
 

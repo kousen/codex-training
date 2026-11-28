@@ -34,69 +34,48 @@ Migrates code to use latest API versions.
 ### `/perf-fix`
 Analyzes and optimizes performance bottlenecks.
 
-## Usage
+## Usage (Legacy)
 
-After installing, use these prompts in Codex:
+After installing, invoke these prompts in an interactive Codex session with `/prompts:<name>`:
 
 ```bash
 # Interactive mode
 codex
-> /security-audit
-
-# Non-interactive mode
-codex exec "Run /security-audit on the UserService class"
+> /prompts:security-audit
 ```
-
-## Creating Your Own
-
-1. Create a new `.md` file in `~/.codex/prompts/`
-2. Name it after your command (e.g., `deploy-check.md` for `/deploy-check`)
-3. Write clear instructions in markdown format
 
 ## Note on Arguments
 
-Codex doesn't currently support parameterized prompts like Claude Code's `$ARGUMENTS`.
-See `scripts/review-file.sh` for a workaround using shell scripts.
+Custom prompts do not support parameterized arguments like `$ARGUMENTS`.
+See `scripts/review-file.sh` for a shell wrapper using `codex exec`, or migrate
+the workflow to an Agent Skill.
 
 ---
 
-## Prompts vs Skills: When to Use Each
+## Prompts vs Skills
 
-Since December 2025, Codex supports **Agent Skills** - a more powerful alternative to custom prompts.
+**Custom prompts are deprecated.** Write all new reusable workflows as **Agent Skills** (`~/.agents/skills/` or repo-level `.agents/skills/`):
 
-| Aspect | Custom Prompts | Agent Skills |
-|--------|---------------|--------------|
+| Aspect | Custom Prompts (Deprecated) | Agent Skills (Recommended) |
+|--------|-----------------------------|----------------------------|
+| **Location** | `~/.codex/prompts/` | `~/.agents/skills/` or `.agents/skills/` |
 | **Structure** | Single `.md` file | Directory with `SKILL.md` + resources |
-| **Invocation** | `/prompt-name` | `$skill-name` or auto-detected |
+| **Invocation** | `/prompts:<name>` | `$skill-name` or auto-detected |
 | **Resources** | Text only | Scripts, templates, reference docs |
-| **Sharing** | Copy file | Git-friendly directory |
-| **Complexity** | Simple templates | Multi-step workflows |
-
-### Use Custom Prompts When:
-- You need a quick, reusable instruction set
-- The task is straightforward (< 20 lines of instructions)
-- No supporting files or scripts are needed
-- You want fast, inline invocation
-
-### Use Agent Skills When:
-- The workflow has multiple steps or decision points
-- You need supporting resources (scripts, templates, examples)
-- You want team-wide sharing via repository
-- The task benefits from implicit auto-detection
-- You need to invoke external tools or scripts
+| **Sharing** | Local to one machine | Git-friendly directory |
 
 ### Migrating to Skills
 
-To convert a prompt to a skill:
+To convert one of these templates to a skill:
 
 ```bash
 # Use the built-in skill creator
-$skill-creator Convert my /security-audit prompt to a skill
+$skill-creator Convert prompts/security-audit.md into a reusable skill
 
 # Or manually create:
 mkdir -p ~/.agents/skills/security-audit
-mv ~/.codex/prompts/security-audit.md ~/.agents/skills/security-audit/SKILL.md
-# Add YAML frontmatter to SKILL.md
+cp prompts/security-audit.md ~/.agents/skills/security-audit/SKILL.md
+# Add YAML frontmatter (name + description) to SKILL.md
 ```
 
-See the [Agent Skills documentation](https://developers.openai.com/codex/skills/) for details.
+See the [Agent Skills documentation](https://learn.chatgpt.com/docs/build-skills) for details.

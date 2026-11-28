@@ -8,14 +8,14 @@ This directory contains hands-on exercises for learning OpenAI Codex. Each exerc
 
 ```
 exercises/
-├── plan-mode-warmup/      # Lab 0: Planning, steering, and permissions (15 min)
-├── java-spring-boot/      # Lab 1: REST API Development
-├── python-refactoring/    # Lab 2: Code Refactoring
-├── react-forms/           # Lab 3: Frontend Development
-├── microservices/         # Lab 4: Distributed Systems
-├── skills-creation/       # Lab 5: Custom Codex Skills
-├── mcp-context7/          # Lab 6: Current docs through MCP
-└── hooks-guardrail/       # Lab 7: PreToolUse hook that blocks force pushes
+├── plan-mode-warmup/      # Lab 1: Planning, steering, and permissions (in class)
+├── python-refactoring/    # Lab 2: Legacy code refactoring (in class)
+├── skills-creation/       # Lab 3: Custom Codex skills (in class)
+├── hooks-guardrail/       # Lab 4: PreToolUse hook blocking force pushes (in class)
+├── mcp-context7/          # Lab 5: Current docs through MCP (in class)
+├── java-spring-boot/      # Lab 6: REST API development (take-home)
+├── react-forms/           # Lab 7: Frontend development (take-home)
+└── microservices/         # Lab 8: Distributed systems (take-home)
 ```
 
 ## Prerequisites
@@ -23,28 +23,29 @@ exercises/
 ### In class
 
 Bring Git, an authenticated Codex CLI, Python 3.11+ with pytest, and Node.js
-20.18.1+ with npm and npx for Context7. Lab 6 needs internet access.
+20.18.1+ with npm and npx for Context7. Lab 5 needs internet access. (On
+Windows PowerShell, use `python` instead of `python3`.)
 
 ```bash
 codex --version
-python --version
+python3 --version
 node --version
 npx --version
 ```
 
 ### Take-home
 
-Lab 1 uses Java 17+ and Maven. For the React starter use Node 22.13+ on the
-22.x line or a current 24.x LTS release. Lab 4 also uses Go, Docker, and Docker
+Lab 6 uses Java 17+ and Maven. For Lab 7's React starter use Node 22.13+ on the
+22.x line or a current 24.x LTS release. Lab 8 also uses Go, Docker, and Docker
 Compose. Start the following setup blocks from the `exercises/` directory.
 
 ## Setup Instructions
 
-### Lab 0: Planning and Steering Warm-Up
+### Lab 1: Planning and Steering Warm-Up (In Class)
 
 ```bash
 cd plan-mode-warmup/starter
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
 python -m pip install pytest
 ```
@@ -55,7 +56,39 @@ The starter includes:
 
 **Your Task**: Practice planning, steering, permissions, and key slash commands while fixing bugs and adding tests.
 
-### Lab 1: Spring Boot API
+### Lab 2: Python Refactoring (In Class)
+
+```bash
+cd python-refactoring/starter
+python3 -m venv venv
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+The starter includes:
+- `legacy_processor.py` - Poorly written code that needs refactoring
+- `sample_data.json` - Two active records and one inactive record
+- `requirements.txt` - pytest for the classroom checks
+
+**Your Task**: Add a rule to `AGENTS.md`, capture current behavior with pytest, refactor file handling and input mutation, and rerun the same tests.
+
+### Lab 3: Skills Creation (In Class)
+
+```bash
+cd skills-creation
+```
+
+This lab teaches you to create custom Codex skills. No starter code is needed—you'll use the built-in `$skill-creator` skill to bootstrap your own skill.
+
+**Your Task**: Create a custom skill that generates conventional commit messages.
+
+### Labs 4 and 5 (In Class)
+
+Open the [hooks lab](hooks-guardrail/README.md) (Lab 4) for the hook smoke test
+and dry run. For the [Context7 lab](mcp-context7/README.md) (Lab 5), return to
+the Lab 2 starter directory and reactivate its Python environment.
+
+### Lab 6: Spring Boot API (Take-Home)
 
 ```bash
 cd java-spring-boot/starter
@@ -64,28 +97,12 @@ mvn clean install
 
 The starter project includes:
 - Basic Spring Boot application structure
-- Maven configuration with all dependencies
-- Empty main class ready for implementation
+- Maven configuration with all dependencies (including JaCoCo)
+- Empty main class and `application.yml` ready for implementation
 
 **Your Task**: Use Codex to build a complete task management API.
 
-### Lab 2: Python Refactoring
-
-```bash
-cd python-refactoring/starter
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-The starter includes:
-- `legacy_processor.py` - Poorly written code that needs refactoring
-- `sample_data.json` - Two active records and one inactive record
-- `requirements.txt` - pytest for the classroom checks
-
-**Your Task**: Capture the loader’s output with pytest, refactor its file handling, and rerun the same tests.
-
-### Lab 3: React TypeScript Forms
+### Lab 7: React TypeScript Forms (Take-Home)
 
 ```bash
 cd react-forms/starter
@@ -95,20 +112,20 @@ npm run dev
 ```
 
 The starter includes:
-- Vite + React + TypeScript setup
+- Vite + React + TypeScript setup with its own starter `AGENTS.md`
 - Vitest for the tests you write during the lab
 - Basic App component with placeholder
-- All necessary dependencies
+- Core dependencies (ESLint, Tailwind, and coverage are added during the lab steps)
 
 **Your Task**: Use Codex to build a production-ready registration form.
 
-### Lab 4: Microservices Architecture
+### Lab 8: Microservices Architecture (Take-Home)
 
 ```bash
 cd microservices
 
 # Start infrastructure services
-docker-compose up -d
+docker compose up -d
 
 # Install dependencies for each service
 cd auth-service && npm install && cd ..
@@ -119,26 +136,9 @@ cd analytics-service && mvn test && cd ..
 
 The starter includes:
 - Docker Compose configuration for RabbitMQ, PostgreSQL, MongoDB, Redis
-
-You'll use Codex to implement each microservice in the provided service directories (auth-service, order-service, notification-service, analytics-service).
+- Skeleton directories for `auth-service`, `order-service`, `notification-service`, and `analytics-service`
 
 **Your Task**: Use Codex to implement a complete microservices system.
-
-### Lab 5: Skills Creation
-
-```bash
-cd skills-creation
-```
-
-This lab teaches you to create custom Codex skills. No starter code is needed—you'll use the built-in `$skill-creator` skill to bootstrap your own skill.
-
-**Your Task**: Create a custom skill that generates conventional commit messages.
-
-### Labs 7 and 6
-
-Open the [hooks lab](hooks-guardrail/README.md) for the hook smoke test and
-dry run. For the [Context7 lab](mcp-context7/README.md), return to the Lab 2
-starter directory and reactivate its Python environment.
 
 ## Using Codex for Exercises
 
@@ -219,13 +219,13 @@ npm run type-check
 ### Microservices
 ```bash
 # Start all infrastructure
-docker-compose up -d
+docker compose up -d
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Stop all services
-docker-compose down
+docker compose down
 ```
 
 ## Troubleshooting
@@ -233,13 +233,13 @@ docker-compose down
 ### Port Conflicts
 If you get port already in use errors:
 - Spring Boot: Change port in `application.yml`
-- React: Change port in `vite.config.ts`
+- React: Change port in `vite.config.mts`
 - Microservices: Update ports in `docker-compose.yml`
 
 ### Database Connection Issues
 - Ensure Docker is running
 - Check if containers are healthy: `docker ps`
-- View logs: `docker-compose logs postgres`
+- View logs: `docker compose logs postgres`
 
 ### Package Installation Problems
 - Clear npm cache: `npm cache clean --force`

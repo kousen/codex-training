@@ -8,4 +8,5 @@ python -c "from legacy_processor import load_and_process; print(load_and_process
 ```
 
 You will write the characterization tests in this directory before modifying
-the loader. Return here for Lab 6 to add a file-based test with pytest.
+the processor. Return here for **Lab 5** to add a file-based test with pytest
+and Context7.

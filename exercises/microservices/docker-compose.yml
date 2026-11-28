@@ -14,8 +14,6 @@
 #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 # =============================================================================
 
-version: '3.8'
-
 services:
   # Message Queue
   rabbitmq:

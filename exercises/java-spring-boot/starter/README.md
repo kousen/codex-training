@@ -1,12 +1,12 @@
 # Task API Starter
 
-This is the starting point for Lab 1: Spring Boot Task Management API.
+This is the starting point for Lab 6: Spring Boot Task Management API.
 
 ## What's Included
 
-- `pom.xml` - Maven configuration with all required dependencies
+- `pom.xml` - Maven configuration with all required dependencies (including JaCoCo)
 - `TaskApiApplication.java` - Spring Boot main class
-- `application.properties` - Database and OpenAPI configuration
+- `application.yml` - Database, logging, and OpenAPI configuration
 
 ## What You'll Build
 

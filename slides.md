@@ -58,8 +58,8 @@ Ken Kousen
 Kousen IT, Inc.
 
 - ken.kousen@kousenit.com
-- http://www.kousenit.com
-- http://kousenit.org (blog)
+- https://www.kousenit.com
+- https://kousenit.org (blog)
 - Social Media:
   - [@kenkousen](https://twitter.com/kenkousen) (twitter)
   - [@kenkousen@foojay.social](https://foojay.social/@kenkousen) (mastodon)
@@ -121,35 +121,31 @@ Kousen IT, Inc.
 
 ### In class
 
-- **Lab 0**: Planning and Steering (15–20 min)
-- **Lab 2**: Python Refactoring (45–60 min)
-- **Lab 5**: Skills Creation (30 min)
-- **Lab 7**: Hooks Guardrail (15–20 min)
-- **Lab 6**: MCP with Context7 (15–20 min)
+- **Lab 1**: Planning and Steering (15–20 min)
+- **Lab 2**: Python Refactoring (30–40 min)
+- **Lab 3**: Skills Creation (25–30 min)
+- **Lab 4**: Hooks Guardrail (15–20 min)
+- **Lab 5**: MCP with Context7 (15–20 min)
 
 </div>
 <div>
 
 ### Take-home
 
-- **Lab 1**: Spring Boot REST API (60–90 min)
-- **Lab 3**: React TypeScript Forms (45–60 min)
-- **Lab 4**: Microservices (90–120 min)
+- **Lab 6**: Spring Boot REST API (60–90 min)
+- **Lab 7**: React TypeScript Forms (45–60 min)
+- **Lab 8**: Microservices (90–120 min)
 
 </div>
 </div>
 
-Lab time totals 2–2½ hours. Cloud, enterprise policy, and troubleshooting are references for Q&A.
-
----
-
-# What is OpenAI Codex?
-
-## A Coding Agent Across CLI, App, IDE, and Cloud
+Lab time totals roughly 2 hours. Cloud, enterprise policy, and troubleshooting are references for Q&A.
 
 ---
 
 # Choosing a Codex Surface
+
+*OpenAI Codex is a coding agent across CLI, App, IDE, and Cloud.*
 
 <v-clicks>
 
@@ -163,29 +159,30 @@ Lab time totals 2–2½ hours. Cloud, enterprise policy, and troubleshooting are
 
 ---
 
-# Key Features
+# Core Capabilities at a Glance
 
-<v-clicks>
+<div class="grid grid-cols-2 gap-10">
+<div>
+
+### Everyday Coding
 
 - Frontier OpenAI models plus local OSS options
-- Built-in safety with sandbox modes
-- Rich configuration system
+- Built-in safety with sandbox modes and approval policies
+- Rich TOML configuration and per-file profiles
+- Session persistence, resumption, and forking
+
+</div>
+<div>
+
+### Automation & Extensibility
+
+- Project memory with `AGENTS.md`
+- Reusable Agent Skills and lifecycle hooks
 - Model Context Protocol (MCP) integration
+- Headless execution (`codex exec`) for CI/CD
 
-</v-clicks>
-
----
-
-# Advanced Capabilities
-
-<v-clicks>
-
-- Session persistence and resumption
-- Skills, hooks, and profiles
-- CI/CD compatible
-- Headless execution
-
-</v-clicks>
+</div>
+</div>
 
 ---
 
@@ -236,17 +233,11 @@ npm install -g @openai/codex
 # Homebrew (macOS/Linux)
 brew install --cask codex
 
-# Direct binary download
-# Visit: https://github.com/openai/codex/releases
-```
-
----
-
-# Verify Installation
-
-```bash
+# Verify installation
 codex --version
 ```
+
+Direct binaries are also published at `https://github.com/openai/codex/releases`.
 
 ---
 
@@ -289,21 +280,14 @@ Do not put API keys directly in `config.toml`.
 
 ---
 
-# Verify Authentication
-
-```bash
-codex "Hello, are you working?"
-```
-
----
-
 # Starting Codex
 
 ```bash
 # Interactive mode (default)
 codex
 
-# With initial prompt
+# Quick smoke test / initial prompt
+codex "Hello, are you working?"
 codex "explain this codebase"
 
 # Execute and exit mode
@@ -312,7 +296,7 @@ codex exec "generate a README"
 
 ---
 
-# Lab 0: Plan the Inventory Fix
+# Lab 1: Plan the Inventory Fix
 
 **5 minutes** · Open `exercises/plan-mode-warmup/README.md` and follow Part 1.
 
@@ -340,7 +324,7 @@ What did four passing tests actually establish?
 
 ---
 
-# Five Commands for Lab 0
+# Five Commands for Lab 1
 
 | Command | Try it in your inventory session |
 | --- | --- |
@@ -350,7 +334,7 @@ What did four passing tests actually establish?
 | `/diff` | Inspect what changed after the fix. |
 | `/review` | Ask for a second look at the patch. |
 
-Use `/help` to explore the rest. We’ll use `/hooks` in Lab 7.
+Use `/help` to explore the rest. We’ll use `/hooks` in Lab 4.
 
 ---
 
@@ -364,57 +348,45 @@ Use `/help` to explore the rest. We’ll use `/hooks` in Lab 7.
 +    with open(input_file, 'r') as f:
 +        data = json.load(f)
      return data
-
-3 files changed, 47 insertions(+), 12 deletions(-)
 ```
 
-Review line-by-line before approving!
+`1 file changed, 2 insertions(+), 1 deletion(-)` — review line-by-line before approving!
 
 ---
 
 # /status Command
 
-Shows comprehensive session information:
+Shows live session details inside the TUI:
 
-```
-Current model: gpt-6.2-sol
-Session ID: abc123
-Token usage: 15,432 / 500,000
-Cost estimate: $0.46
-Time elapsed: 12m 34s
+```text
+Model:         gpt-6.2-sol (reasoning medium)
+Directory:     ~/work/codex-training/exercises/plan-mode-warmup/starter
+Permissions:   workspace-write · on-request
+Session ID:    019a...
+Context:       15% used · rate limits shown for ChatGPT login
 ```
 
 ---
 
 # /review Command
 
-Launch code review without modifying your working tree:
+Launch a read-only code review without modifying your working tree:
 
-```bash
-# Review uncommitted changes
+```text
+# Interactive picker (base branch, uncommitted changes, commit, or custom)
 /review
 
-# Review with specific focus
-/review Check for security vulnerabilities
-
-# Review changes against a branch
-/review Compare with main branch
+# Review with a specific focus
+/review Check for security vulnerabilities and missing edge-case tests
 ```
 
----
+From the shell (great for CI and scripts):
 
-# Built-in Reviewers
-
-<v-clicks>
-
-- **Security** - OWASP patterns, injection risks
-- **Performance** - N+1 queries, memory leaks
-- **Style** - Naming conventions, code structure
-- **Tests** - Coverage gaps, edge cases
-
-Reviewers analyze diffs without executing code
-
-</v-clicks>
+```bash
+codex review --uncommitted
+codex review --base main
+codex review --commit HEAD
+```
 
 ---
 
@@ -681,7 +653,7 @@ integration tests, or live documentation require it.
 
 ---
 
-# Lab 0: Approve, Steer, and Verify
+# Lab 1: Approve, Steer, and Verify
 
 **10–15 minutes** · Resume Part 2 in the same inventory session.
 
@@ -787,8 +759,8 @@ Closer files override earlier guidance when instructions conflict.
 
 <v-clicks>
 
-- Objective: Capture the JSON loader’s output in pytest, refactor it, and verify the diff
-- Timebox: 45–60 minutes
+- Objective: Add a project rule in `AGENTS.md`, capture behavior in pytest, refactor file handling & input mutation, and verify the diff
+- Timebox: 30–40 minutes
 - Workspace: `exercises/python-refactoring/starter`
 - Instructions: open `exercises/python-refactoring/README.md`
 
@@ -989,54 +961,33 @@ approval_policy = "on-request"
 
 ---
 
-# Environment & Notifications
+# Shell Environment Policies
 
 ```toml
-notify = ["notify-send", "Codex", "Task completed"]
-
 [shell_environment_policy]
-inherit = "core"
+inherit = "core"                                   # all | core | none
 exclude = ["OPENAI_API_KEY", "GITHUB_TOKEN"]
 
 [shell_environment_policy.set]
 NODE_ENV = "development"
 ```
 
----
-
-# Shell Environment Policies
-
-<v-clicks>
-
-- **all** - Inherit the parent shell environment
-- **core** - Inherit the minimal useful shell environment
-- **none** - Start from an empty environment, then add explicit variables
-
-</v-clicks>
+- **`all`** — inherit the full parent shell environment
+- **`core`** — minimal useful shell environment (best default for local dev)
+- **`none`** — empty environment plus explicit `set` variables (best for tightly controlled automation)
 
 ---
 
-# Security Considerations
+# Completion Notifications
 
-<v-clicks>
+```toml
+# Top-level key — keep above any [table] header in ~/.codex/config.toml
+notify = ["notify-send", "Codex", "Task completed"]
+```
 
-- Use `inherit = "none"` for tightly controlled automation
-- Use `inherit = "core"` for most local development
-- Never expose secrets in config
-
-</v-clicks>
-
----
-
-# Notification Options
-
-<v-clicks>
-
-- Notifications use the top-level `notify = [...]` command
-- Codex passes a JSON payload to the command on stdin
-- Keep secrets in environment variables, not command arguments
-
-</v-clicks>
+- Codex invokes the command on completion and passes a JSON payload on stdin
+- On macOS, use `osascript` or a small wrapper script
+- Keep webhook tokens and secrets in environment variables, not inline arguments
 
 ---
 layout: image-right
@@ -1236,12 +1187,12 @@ Codex will:
 
 ---
 
-# Lab 5: Skills Creation
+# Lab 3: Skills Creation
 
 <v-clicks>
 
 - Objective: Create a custom skill using `$skill-creator`
-- Timebox: 30 minutes
+- Timebox: 25–30 minutes
 - Task: Build a skill that generates conventional commit messages
 - Workspace: `exercises/skills-creation/`
 - Instructions: open `exercises/skills-creation/README.md`
@@ -1257,38 +1208,43 @@ Codex will:
 - Commands (or MCP tools) that run at lifecycle events — on by default
 - **Events** include `PreToolUse`, `PostToolUse`, `PermissionRequest`, `UserPromptSubmit`, `SessionStart`, `SessionEnd`, `SubagentStart`, `SubagentStop`, `Stop`
 - **Where**: `~/.codex/hooks.json`, `.codex/hooks.json` in a trusted project, or `[hooks]` in `config.toml`
-- New or changed hooks are skipped until you review and trust them with `/hooks`
+- New or changed hook definitions are skipped until you review and trust them with `/hooks`
 - Admins can restrict to managed hooks: `allow_managed_hooks_only`
 
 </v-clicks>
 
 ---
 
-# A PreToolUse Hook
+# How a PreToolUse Hook Works
+
+```mermaid
+flowchart LR
+    M["Model proposes<br/>Bash command"] --> H["PreToolUse Hook<br/>(JSON on stdin)"]
+    H -->|exit 0| S["Sandbox &<br/>Approval Check"]
+    H -->|exit 2 + stderr| B["Blocked before<br/>command runs"]
+
+    style M fill:#CCE5FF,stroke:#333,color:#000
+    style H fill:#FFE5CC,stroke:#333,color:#000
+    style S fill:#CCFFE5,stroke:#333,color:#000
+    style B fill:#FFB6C1,stroke:#333,color:#000
+```
 
 ```json
 {
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          { "type": "command",
-            "command": "python3 ~/.codex/hooks/block_force_push.py" }
-        ]
-      }
-    ]
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{ "type": "command", "command": "python3 ~/.codex/hooks/block_force_push.py" }]
+    }]
   }
 }
 ```
 
-- The command receives the event as JSON on stdin (`tool_name`, `tool_input.command`)
-- Exit code `2` with a reason on stderr blocks the tool call
-- Treat hooks as a guardrail, not a complete enforcement boundary
+Treat hooks as a guardrail, not a complete enforcement boundary — sandbox and approval policies still do the real containment.
 
 ---
 
-# Lab 7: Hooks Guardrail
+# Lab 4: Hooks Guardrail
 
 <v-clicks>
 
@@ -1336,16 +1292,19 @@ An open protocol that connects AI tools to external data sources and services.
 
 # How MCP Works
 
-**A documentation lookup over MCP**
+```mermaid
+sequenceDiagram
+    participant C as Codex CLI
+    participant S as Context7 MCP Server
+    C->>S: tools/list (at startup)
+    S-->>C: resolve-library-id, query-docs + schemas
+    C->>S: resolve-library-id("pytest")
+    S-->>C: library ID
+    C->>S: query-docs(id, "tmp_path fixture")
+    S-->>C: current doc excerpts & examples
+```
 
-| Codex CLI | Message | Context7 server |
-| --- | :---: | --- |
-| Requests the available tools | → | Receives `tools/list` |
-| Reads tool names and input schemas | ← | Returns the tool list |
-| Calls `query-docs` with a library ID and question | → | Looks up matching documentation |
-| Uses the excerpts in its answer | ← | Returns excerpts and source links |
-
-For Lab 6, Codex resolves the pytest library ID before calling `query-docs`.
+In Lab 5, you will watch Codex make both calls before writing a new test.
 
 ---
 
@@ -1489,22 +1448,23 @@ before asking Codex to write the test.
 
 # More MCP Server Examples
 
-### GitHub
+Forward host secrets with `env_vars` (never hardcode tokens in `config.toml`):
+
+### Remote HTTP Server (Bearer Token from Env)
 
 ```toml
 [mcp_servers.github]
-command = "npx"
-args = ["@modelcontextprotocol/server-github"]
-env = { GITHUB_TOKEN = "${GITHUB_TOKEN}" }
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
-### PostgreSQL
+### Local stdio Server (Forwarded Env Vars)
 
 ```toml
-[mcp_servers.postgres]
+[mcp_servers.internal-tools]
 command = "npx"
-args = ["@modelcontextprotocol/server-postgres"]
-env = { CONNECTION_STRING = "${DATABASE_URL}" }
+args = ["-y", "@myorg/internal-mcp"]
+env_vars = ["INTERNAL_API_TOKEN", "DATABASE_URL"]
 ```
 
 ---
@@ -1514,9 +1474,9 @@ env = { CONNECTION_STRING = "${DATABASE_URL}" }
 Prevent flaky servers from freezing Codex:
 
 ```toml
-[mcp_servers.github]
+[mcp_servers.internal-tools]
 command = "npx"
-args = ["@modelcontextprotocol/server-github"]
+args = ["-y", "@myorg/internal-mcp"]
 startup_timeout_sec = 15  # Abort after 15 seconds
 ```
 
@@ -1551,7 +1511,7 @@ flowchart TB
 
 ---
 
-# Lab 6: MCP Servers with Context7
+# Lab 5: MCP Servers with Context7
 
 <v-clicks>
 
@@ -1565,35 +1525,25 @@ flowchart TB
 
 ---
 
-# Build Your Own MCP Server
+# Custom MCP Servers (Overview)
+
+Use the official SDK (`@modelcontextprotocol/sdk` or Python `mcp`) to expose internal tools:
 
 ```javascript
-// custom-mcp-server.js
-import { MCPServer } from '@modelcontextprotocol/sdk';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
 
-const server = new MCPServer({
-  name: 'custom-tools',
-  version: '1.0.0'
-});
+const server = new McpServer({ name: 'custom-tools', version: '1.0.0' });
+
+server.registerTool('lookup_ticket', { inputSchema: { id: z.string() } }, async ({ id }) => ({
+  content: [{ type: 'text', text: `Ticket ${id}: Open` }],
+}));
+
+await server.connect(new StdioServerTransport());
 ```
 
----
-
-# MCP Tool Definition
-
-```javascript
-tools: [{
-  name: 'database-query',
-  description: 'Execute database queries',
-  handler: async (params) => {
-    return { result: 'Query executed' };
-  }
-}]
-```
-
----
-
-# Register Custom Server
+Register it in `~/.codex/config.toml` (or `.codex/config.toml`):
 
 ```toml
 [mcp_servers.custom]
@@ -1682,12 +1632,18 @@ npm run build
 
 ```bash
 #!/bin/bash
-# .git/hooks/pre-commit
-codex exec -p quick -s read-only \
-  "Check staged files for security issues"
+# .git/hooks/pre-push (prefer pre-push or CI over blocking every commit)
+codex review --base main
 ```
 
-(`codex exec` is the non-interactive entry point — there is no `-n` flag; `quick` is the read-only profile from the config examples.)
+Or run a scoped read-only check on staged changes:
+
+```bash
+git diff --cached | codex exec -p quick -s read-only \
+  "Check this staged diff for obvious bugs or leaked secrets"
+```
+
+Remember: LLM hooks add latency and require network/credits — keep them fast or run them in CI.
 
 ---
 
@@ -1963,10 +1919,10 @@ Repo skills are committed with the code, so a `git pull` updates them for the wh
 
 <v-clicks>
 
-- Use GPT-6-Luna for simple tasks
-- Cache responses with session resumption
-- Batch similar operations
-- Use local models for sensitive data
+- Use GPT-6-Luna for simple, scoped tasks
+- Use `/compact` or start a fresh session (`/new`) when context grows noisy
+- Batch related small checks into one clear prompt
+- Use local models for offline or privacy-sensitive work
 
 </v-clicks>
 
@@ -1989,57 +1945,17 @@ backgroundSize: cover
 
 ---
 
-# Each Exercise Includes
+# Take-Home Labs Overview
 
-<v-clicks>
+Each lab includes starter code, a prompt progression, a checklist, and stretch challenges:
 
-- Starter code (where applicable)
-- Step-by-step Codex prompts
-- Success criteria checklist
-- Advanced challenges
+| Lab | Topic | Timebox | Workspace |
+| --- | --- | --- | --- |
+| **Lab 6** | Spring Boot 3 Task Management API | 60–90 min | `exercises/java-spring-boot/starter` |
+| **Lab 7** | React + TypeScript + Zod Registration Form | 45–60 min | `exercises/react-forms/starter` |
+| **Lab 8** | Multi-Language Event-Driven Microservices | 90–120 min | `exercises/microservices` |
 
-</v-clicks>
-
-For Lab 3, build in `react-forms/starter/`. Compare your work with the completed app in the parent directory.
-
----
-
-# Lab 1: Spring Boot API
-
-<v-clicks>
-
-- Objective: Build a Spring Boot 3 task-management REST API end-to-end
-- Timebox: 60–90 minutes
-- Workspace: `exercises/java-spring-boot`
-- Instructions: open `exercises/java-spring-boot/README.md`
-
-</v-clicks>
-
----
-
-# Lab 3: React TypeScript Forms
-
-<v-clicks>
-
-- Objective: Ship a production-ready registration flow with React, TypeScript, and Zod
-- Timebox: 45–60 minutes
-- Workspace: `exercises/react-forms/starter`
-- Instructions: open `exercises/react-forms/README.md`
-
-</v-clicks>
-
----
-
-# Lab 4: Microservices
-
-<v-clicks>
-
-- Objective: Build an event-driven multi-language microservices system
-- Timebox: 90–120 minutes
-- Workspace: `exercises/microservices`
-- Instructions: open `exercises/microservices/README.md`
-
-</v-clicks>
+For Lab 7, build in `react-forms/starter/` and compare with the completed app in the parent directory.
 
 ---
 
@@ -2049,7 +1965,7 @@ For Lab 3, build in `react-forms/starter/`. Compare your work with the completed
 
 - **Database Migration**: Use Codex + MCP tools to modernize a legacy schema
 - **AI Code Review**: Automate PR reviews using `.github/workflows/codex-review.yml`
-- **Full-Stack Capstone**: Combine Labs 1-4 into a production-style application
+- **Full-Stack Capstone**: Combine Labs 6–8 into a production-style application
 
 These build on the core labs and can be explored as time permits.
 
@@ -2114,13 +2030,13 @@ RUST_LOG=trace codex
 
 <v-clicks>
 
-**Symptoms**: "Context window exceeded", slow responses
+**Symptoms**: "Context window exceeded", slow or unfocused responses
 
 **Solutions**:
-- Start a new session: `/clear` or new terminal
-- Use `codex resume` to continue with trimmed context
-- Break large tasks into smaller prompts
-- Remove verbose files from AGENTS.md
+- Compact the current thread with `/compact`
+- Start a clean thread with `/new` (or a new terminal)
+- Break large tasks into smaller, scoped prompts
+- Trim verbose files or adjust `project_doc_max_bytes` for `AGENTS.md`
 
 </v-clicks>
 
@@ -2150,29 +2066,17 @@ curl -I https://api.openai.com/v1/models
 
 ---
 
-# Enable Detailed Logging
+# Detailed Logging & Locations
 
 ```bash
-# Set log level
-export RUST_LOG=debug
-codex
-
-# Trace level (maximum detail)
-export RUST_LOG=trace
-codex
+# Enable debug or trace logs
+RUST_LOG=debug codex
+RUST_LOG=trace codex
 ```
 
----
-
-# Log Locations
-
-<v-clicks>
-
-- Interactive: `~/.codex/log/codex-tui.log`
-- Non-interactive: stderr output
-- Custom: Redirect with shell operators
-
-</v-clicks>
+- **Interactive**: `~/.codex/log/codex-tui.log`
+- **Non-interactive (`codex exec`)**: stderr (redirect with shell operators)
+- **First check**: run `codex doctor` (or `codex doctor --json` for redacted bug reports)
 
 ---
 
@@ -2180,10 +2084,10 @@ codex
 
 <v-clicks>
 
+- Run `codex doctor` first to catch install, config, auth, and MCP issues
 - Reproduce with a narrow prompt
-- Run with `RUST_LOG=debug` or `RUST_LOG=trace`
-- Inspect `~/.codex/log/`
-- Disable optional MCP servers if startup is flaky
+- Inspect `~/.codex/log/codex-tui.log` (`RUST_LOG=debug` or `trace`)
+- Temporarily disable optional MCP servers if startup is flaky
 - Capture command, model, sandbox, approval policy, and error text
 
 </v-clicks>
@@ -2202,52 +2106,13 @@ tail -f ~/.codex/log/codex-tui.log | grep ERROR
 
 ---
 
-# From GitHub Copilot
+# Migrating from Other AI Tools
 
-<v-clicks>
-
-- Export commonly used snippets
-- Convert to skills
-- Leverage session persistence
-
-</v-clicks>
-
----
-
-# From Other Agent Tools
-
-<v-clicks>
-
-- Move durable project guidance into `AGENTS.md`
-- Convert reusable prompts and multi-step workflows into skills
-- Recreate external integrations as MCP servers where possible
-
-</v-clicks>
-
----
-
-# From Cursor/Codeium
-
-<v-clicks>
-
-- Migrate project context
-- Recreate custom instructions
-- Set up equivalent workflows
-
-</v-clicks>
-
----
-
-# Community & Ecosystem
-
-<v-clicks>
-
-- Open source at github.com/openai/codex
-- Official docs at learn.chatgpt.com/docs (developers.openai.com/codex redirects)
-- Skills, plugins, and MCP servers extend the base agent
-- GitHub discussions and issues are the right place for project feedback
-
-</v-clicks>
+| Coming From | Where It Maps in Codex |
+| --- | --- |
+| **Claude Code** | `CLAUDE.md` → `AGENTS.md` · skills & MCP configs carry over cleanly |
+| **GitHub Copilot** | Reusable instructions/snippets → Agent Skills in `.agents/skills/` |
+| **Cursor / Windsurf** | Rules & project context → `AGENTS.md` + per-file profiles + MCP servers |
 
 ---
 
@@ -2256,12 +2121,11 @@ tail -f ~/.codex/log/codex-tui.log | grep ERROR
 ```bash
 # Basic usage
 codex                          # Interactive mode
-codex exec "prompt"           # Execute task & exit
-codex resume                  # Resume session
-codex resume --last           # Resume most recent session
-codex apply <task-id>         # Apply a cloud task diff locally
-codex update                  # Update Codex CLI
-codex doctor                  # Diagnose install, config, auth, runtime
+codex exec "prompt"            # Execute task & exit
+codex resume                   # Resume session picker
+codex resume --last            # Resume most recent session
+codex update                   # Update Codex CLI
+codex doctor                   # Diagnose install, config, auth, runtime
 ```
 
 ---
@@ -2292,81 +2156,27 @@ codex exec --json -o out.md "…"  # Machine-readable run for CI
 
 ---
 
-# Key Files
+# Key Files & Course Repo
 
-<v-clicks>
-
-- Config: `~/.codex/config.toml`
-- Skills: `~/.agents/skills/` and `.agents/skills/`
-- Hooks: `~/.codex/hooks.json`
-- Memory: `./AGENTS.md`
-- Logs: `~/.codex/log/`
-
-</v-clicks>
+- **Config**: `~/.codex/config.toml` (plus `~/.codex/<name>.config.toml` profiles)
+- **Skills**: `~/.agents/skills/` (user) and `.agents/skills/` (repo)
+- **Hooks**: `~/.codex/hooks.json` and trusted `.codex/hooks.json`
+- **Memory**: `./AGENTS.md` (and `AGENTS.override.md`)
+- **Logs**: `~/.codex/log/`
+- **Course Materials & Labs**: [github.com/kousen/codex-training](https://github.com/kousen/codex-training)
 
 ---
 
-# Documentation & Code
+# Official Resources & Community
 
-### 📚 Official Documentation
-`https://learn.chatgpt.com/docs`
-
-### 🐙 GitHub Repository
-`https://github.com/openai/codex`
-
----
-
-# Course & Community
-
-### 💻 Course Materials & Labs
-`https://github.com/kousen/codex-training`
-
-### 🆘 Community Support
-`https://github.com/openai/codex/discussions`
-
-### 📦 MCP Registry
-`https://modelcontextprotocol.io/registry`
-
----
-
-# Contributing
-
-<v-clicks>
-
-- Bug reports: GitHub Issues
-- Feature requests: GitHub Discussions
-- Code contributions: Pull Requests
-
-</v-clicks>
-
----
-
-# References & Credits
-
-## Course Sources
-
-- Official Codex documentation
-- OpenAI Codex GitHub repository
-- Model Context Protocol documentation
-- Course labs and configuration examples
-
----
-
-# Additional Resources
-
-## Official Sources
-- [Codex Documentation](https://learn.chatgpt.com/docs)
-- [Codex CLI Documentation](https://learn.chatgpt.com/docs/codex/cli)
-- [Codex App Documentation](https://learn.chatgpt.com/docs/app)
-- [Codex MCP Documentation](https://learn.chatgpt.com/docs/extend/mcp)
-- [Agent Skills Guide](https://learn.chatgpt.com/docs/build-skills)
-- [Codex GitHub Repository](https://github.com/openai/codex)
-- [Skills Catalog](https://github.com/openai/skills)
+## Official Documentation
+- [Codex Documentation](https://learn.chatgpt.com/docs) (`developers.openai.com/codex` redirects)
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) · [Codex App](https://learn.chatgpt.com/docs/app) · [MCP](https://learn.chatgpt.com/docs/extend/mcp) · [Agent Skills](https://learn.chatgpt.com/docs/build-skills)
+- [Codex GitHub Repository](https://github.com/openai/codex) · [Skills Catalog](https://github.com/openai/skills)
 
 ## Specifications & Community
-- [agentskills.io](https://agentskills.io) - Skills specification
-- [Model Context Protocol](https://modelcontextprotocol.io)
-- [Codex Discussions](https://github.com/openai/codex/discussions)
+- [agentskills.io](https://agentskills.io) · [Model Context Protocol](https://modelcontextprotocol.io) · [MCP Registry](https://modelcontextprotocol.io/registry)
+- [Codex Discussions](https://github.com/openai/codex/discussions) (feature requests & Q&A) · Issues for bugs
 
 ---
 

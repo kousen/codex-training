@@ -1,5 +1,5 @@
 {
-  "description": "Lab 7: block force pushes before Codex runs them.",
+  "description": "Lab 4: block force pushes before Codex runs them.",
   "hooks": {
     "PreToolUse": [
       {
