@@ -108,7 +108,7 @@ Every push to `main` that touches `slides.md` rebuilds the deck twice, via the w
 
 ## Exercises
 
-The five-hour workshop runs **Labs 1–5** in class (about 2 hours of lab time). Start Lab 1 immediately after “Starting Codex” and return to the plan after the permissions discussion. Cloud, enterprise policy, and troubleshooting slides are available for Q&A. **Labs 6–8** are take-home practice.
+The five-hour workshop runs **Labs 1–5** in class (about 2 hours of lab time). Start Lab 1 immediately after “Starting Codex” and return to the plan after the permissions discussion. The web search, image input, cloud, enterprise policy, and troubleshooting slides are available for Q&A. **Labs 6–8** are take-home practice.
 
 ### Lab 1: Planning and Steering Warm-Up (In Class)
 Learn the current Codex interaction model before the larger labs:

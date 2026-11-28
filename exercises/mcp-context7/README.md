@@ -95,17 +95,16 @@ sample. You can also do this step with the original loader in a fresh checkout.
 
 ## Step 4: Contrast with a Fast-Moving API (3 minutes)
 
-`tmp_path` has existed in pytest for years, so the model already knows it—Step 2
-proves the MCP plumbing works. To see why live docs *really* matter, ask
-Context7 about an API that changed recently (like Zod v4, used in take-home Lab 7):
+Take-home Lab 7 uses Zod v4. Try this code-review question in the same session:
 
 ```text
-Use Context7 to look up Zod v4 email validation. Show the current top-level
-helper (z.email()) and note how it differs from Zod v3's z.string().email().
+A teammate used z.string().email() in a new registration form. Use Context7
+to check the Zod v4 documentation. Would you keep that expression in new
+code? Show the source for your recommendation.
 ```
 
-Notice how Context7 grounds the answer in current version docs instead of
-older training-data idioms.
+Open the cited source. What does it say about whether the existing expression
+still works? Which expression does it recommend for new code?
 
 ## Configuration Options
 
@@ -178,6 +177,7 @@ OpenAI developer products.
 - [ ] Codex can resolve a library name to a Context7 ID
 - [ ] Codex can fetch documentation before generating code
 - [ ] Your file-based loader test passes and you can point to the pytest documentation you used
+- [ ] You can justify your email-validation choice from the Zod v4 documentation
 
 ## Troubleshooting
 

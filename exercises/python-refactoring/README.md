@@ -4,7 +4,7 @@
 characterization tests to lock down current behavior, and refactor a legacy
 module safely while keeping the same tests green.
 
-## 1. Run the starter (5–10 minutes)
+## 1. Run the starter (5 minutes)
 
 From the repository root, run (on Windows PowerShell, use `python` instead of `python3`):
 
@@ -28,10 +28,10 @@ smells in `legacy_processor.py`:
 (The module’s legacy `main()` expects a separate file under `/tmp`; we exercise
 the library functions directly.)
 
-## 2. Update AGENTS.md and capture current behavior (10 minutes)
+## 2. Update AGENTS.md and capture current behavior (8–10 minutes)
 
 Open `exercises/python-refactoring/AGENTS.md` (one level up from `starter/`).
-Add one explicit convention under a `## Refactoring Rules` section:
+Add these project conventions under a `## Refactoring Rules` heading:
 
 ```markdown
 ## Refactoring Rules
@@ -56,25 +56,24 @@ Run `python -m pytest -q`. Read the assertions before continuing. Both error
 cases currently return an empty list. Would a test that checked only the
 number of records catch an accidental change to a name or the output order?
 
-## 3. Refactor safely and verify the diff (15 minutes)
+## 3. Refactor safely and verify the diff (12–15 minutes)
 
 Now ask Codex to apply the rules you put in `AGENTS.md`:
 
 ```text
-Refactor load_and_process, save_results, and process in legacy_processor.py
-following AGENTS.md:
-- Use context managers so files always close, even when JSON parsing fails.
-- Replace the bare except in load_and_process with specific exceptions while
-  keeping the existing empty-list return on missing files or invalid JSON.
-- Update process(..., 'transform') so it returns new dicts instead of mutating
-  the caller's input dicts.
-Keep all function signatures and processing modes working. Explain the scope first.
+Refactor the processor according to the lab’s AGENTS.md. Before editing,
+tell me which rules could change behavior that a caller can observe.
+Wait for my approval.
 ```
 
-Run `python -m pytest -q` again—all characterization tests must still pass
-without edits! Then add one new test proving that `process(records, 'transform')`
-leaves `records` unmutated. Inspect `/diff` and check both the normal path and
-the exception path.
+Compare Codex’s plan with the rules you wrote. Decide which errors should
+still return an empty list. Then approve the plan and run `python -m pytest -q`
+with the same characterization tests.
+
+Add a separate test for the intentional behavior change. Save a copy of a
+record, call `process(records, 'transform')`, then check both the original
+record and the returned fields. Why could the earlier output test pass with
+either implementation? Use `/diff` to point to the change that explains it.
 
 ## 4. Review with a partner (5–10 minutes)
 

@@ -139,7 +139,7 @@ Kousen IT, Inc.
 </div>
 </div>
 
-Lab time totals roughly 2 hours. Cloud, enterprise policy, and troubleshooting are references for Q&A.
+Lab time totals roughly 2 hours. Use the search, image input, cloud, enterprise policy, and troubleshooting slides for Q&A.
 
 ---
 
@@ -405,77 +405,6 @@ rg "database connection"
 - Pipe matches into Codex for follow-up analysis
 - Keep the agent focused by sharing only relevant snippets
 - Great starting point for exploration and debugging
-
-</v-clicks>
-
----
-
-# Web Search Capabilities
-
-```bash
-# One-off run with live web search enabled
-codex --search "latest Spring Boot validation guidance"
-```
-
-<v-clicks>
-
-- `web_search = "cached"` uses Codex's maintained index
-- `web_search = "live"` fetches current web data
-- `web_search = "disabled"` keeps the session offline
-- Prefer official docs for APIs, SDKs, and product behavior
-- Use MCP documentation servers when they are available
-
-</v-clicks>
-
----
-
-# Using Web Search
-
-```bash
-# In interactive mode, Codex can search the web
-codex
-> "Search official docs for the current React Hook Form API"
-> "Find Python async/await best practices"
-> "What changed in Spring Boot validation docs?"
-```
-
-<v-clicks>
-
-- Ask for current sources explicitly when accuracy matters
-- Use live search for unstable or recent information
-- Use cached or disabled search for reproducible coding work
-
-</v-clicks>
-
----
-
-# Image Inputs
-
-Attach screenshots and design specs for visual context:
-
-```bash
-# From command line
-codex -i screenshot.png "Explain this error"
-codex -i mockup.png "Implement this design"
-codex -i diagram.png "Generate code for this architecture"
-
-# Multiple images
-codex -i error.png -i logs.png "Debug this issue"
-```
-
----
-
-# Image Input Use Cases
-
-<v-clicks>
-
-- **Debug UI errors** - Share error dialogs, stack traces
-- **Implement designs** - Convert mockups to code
-- **Analyze diagrams** - Generate from architecture docs
-- **Review screenshots** - Identify accessibility issues
-- **Compare outputs** - "Why does this look different?"
-
-Paste images directly in the TUI composer!
 
 </v-clicks>
 
@@ -1307,19 +1236,15 @@ An open protocol that connects AI tools to external data sources and services.
 
 # How MCP Works
 
-```mermaid
-sequenceDiagram
-    participant C as Codex CLI
-    participant S as Context7 MCP Server
-    C->>S: tools/list (at startup)
-    S-->>C: resolve-library-id, query-docs + schemas
-    C->>S: resolve-library-id("pytest")
-    S-->>C: library ID
-    C->>S: query-docs(id, "tmp_path fixture")
-    S-->>C: current doc excerpts & examples
-```
+**A pytest documentation lookup in Lab 5**
 
-In Lab 5, you will watch Codex make both calls before writing a new test.
+| Codex CLI request | Context7 response |
+| --- | --- |
+| Discover tools with `tools/list` | Tool names and input schemas |
+| Call `resolve-library-id` for pytest | Matching libraries and their IDs |
+| Call `query-docs` with the selected ID and a question about `tmp_path` | Documentation excerpts and source links |
+
+Open the cited example before asking Codex to write the test.
 
 ---
 
@@ -2129,6 +2054,77 @@ cat ~/.codex/log/codex-tui.log | jq 'select(.level == "error")'
 # Monitor in real-time
 tail -f ~/.codex/log/codex-tui.log | grep ERROR
 ```
+
+---
+
+# Web Search Capabilities (Reference)
+
+```bash
+# One-off run with live web search enabled
+codex --search "latest Spring Boot validation guidance"
+```
+
+<v-clicks>
+
+- `web_search = "cached"` uses Codex's maintained index
+- `web_search = "live"` fetches current web data
+- `web_search = "disabled"` disables the web search tool
+- Prefer official docs for APIs, SDKs, and product behavior
+- Use MCP documentation servers when they are available
+
+</v-clicks>
+
+---
+
+# Using Web Search
+
+```bash
+# In interactive mode, Codex can search the web
+codex
+> "Search official docs for the current React Hook Form API"
+> "Find Python async/await best practices"
+> "What changed in Spring Boot validation docs?"
+```
+
+<v-clicks>
+
+- Ask for current sources explicitly when accuracy matters
+- Use live search for unstable or recent information
+- Use cached or disabled search for reproducible coding work
+
+</v-clicks>
+
+---
+
+# Image Inputs (Reference)
+
+Attach screenshots and design specs for visual context:
+
+```bash
+# From command line
+codex -i screenshot.png "Explain this error"
+codex -i mockup.png "Implement this design"
+codex -i diagram.png "Generate code for this architecture"
+
+# Multiple images
+codex -i error.png -i logs.png "Debug this issue"
+```
+
+---
+
+# Image Input Use Cases
+
+<v-clicks>
+
+- **Debug UI errors** - Share error dialogs, stack traces
+- **Implement designs** - Convert mockups to code
+- **Analyze diagrams** - Generate from architecture docs
+- **Review screenshots** - Identify accessibility issues
+- **Compare outputs** - "Why does this look different?"
+
+Paste images directly in the TUI composer!
+
+</v-clicks>
 
 ---
 
