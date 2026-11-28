@@ -1,48 +1,11 @@
-# Legacy Processor - Refactoring Exercise
+# JSON processor starter
 
-This is the starting point for Lab 2: Python Code Refactoring.
-
-## The Challenge
-
-`legacy_processor.py` is working code with many issues:
-
-- No type hints
-- Poor variable names (`d`, `t`, `r`, `i`, `f`)
-- No error handling (bare `except:`)
-- No context managers for file handling
-- Magic strings and hardcoded paths
-- No documentation
-- Deeply nested conditionals
-- No tests
-
-## What You'll Do
-
-Use Codex to:
-1. Add type hints throughout
-2. Rename variables to be descriptive
-3. Add proper error handling
-4. Use context managers (`with` statements)
-5. Extract configuration
-6. Add docstrings
-7. Write pytest tests
-8. Set up code quality tools
-
-## Quick Start
+Follow the [Lab 2 instructions](../README.md) for setup, prompts, and expected
+output. Run this command here to see which records survive filtering:
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the legacy code
-python legacy_processor.py
-
-# After refactoring, run tests
-pytest --cov=. --cov-report=html
+python -c "from legacy_processor import load_and_process; print(load_and_process('sample_data.json', 'filter'))"
 ```
 
-## First Codex Prompt
-
-```
-Analyze legacy_processor.py and list all the code smells and
-issues that need to be fixed. Then start by adding type hints.
-```
+You will write the characterization tests in this directory before modifying
+the loader. Return here for Lab 6 to add a file-based test with pytest.

@@ -288,7 +288,7 @@ docker-compose up -d
 # Install dependencies in each service
 cd auth-service && npm install && cd ..
 cd order-service && pip install -r requirements.txt && cd ..
-cd notification-service && go mod download && cd ..
+cd notification-service && go mod download && go test ./... && cd ..
 cd analytics-service && mvn test && cd ..
 
 # Check the infrastructure services

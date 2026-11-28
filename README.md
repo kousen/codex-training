@@ -108,8 +108,7 @@ Every push to `main` that touches `slides.md` rebuilds the deck twice, via the w
 
 ## Exercises
 
-The five-hour workshop runs Labs 0, 2, 5, 7 and 6 in class, each straight after
-the section that teaches it. Labs 1, 3 and 4 are take-home practice.
+The five-hour workshop runs Labs 0, 2, 5, 7 and 6 in class (120–150 minutes of lab time). Start Lab 0 immediately after “Starting Codex” and return to the plan after the permissions discussion. Cloud, enterprise policy, and troubleshooting slides are available for Q&A. Labs 1, 3 and 4 are take-home practice.
 
 ### Lab 0: Planning and Steering Warm-Up
 Learn the current Codex interaction model before the larger labs:
@@ -129,11 +128,11 @@ Build a complete task management API with Spring Boot, including:
 **Time**: 60-90 minutes
 
 ### Lab 2: Python Code Refactoring
-Transform legacy Python code using modern best practices:
-- Add type hints and documentation
-- Implement design patterns
-- Create pytest test suite
-- Setup code quality tools
+Refactor the JSON loader in `python-refactoring/starter/`:
+
+- Run the supplied JSON fixture and inspect the filtered records
+- Capture the behavior in pytest before editing the loader
+- Improve file handling, rerun the same tests, and inspect the diff
 
 **Time**: 45-60 minutes
 
@@ -167,7 +166,7 @@ Create a custom Codex skill using `$skill-creator`:
 Connect Codex to current library documentation:
 - Add Context7 as an MCP server
 - Inspect configured MCP tools
-- Use current React Hook Form, Zod, pytest, and Spring docs in prompts
+- Use the pytest documentation for `tmp_path` to test the Lab 2 loader with a new JSON file
 
 **Time**: 15-20 minutes
 
@@ -241,7 +240,7 @@ codex --search "latest docs"   # Enable live web search for that run
 codex mcp list                 # List configured MCP servers
 codex mcp login server-name    # OAuth login for supported MCP servers
 codex doctor                   # Diagnose install, config, auth, and runtime health
-codex cloud exec "prompt"      # Launch a cloud task
+codex cloud exec --env "$ENV_ID" "prompt"      # Launch a cloud task
 codex cloud diff <task-id>     # Inspect cloud task changes
 codex cloud apply <task-id>    # Apply cloud task changes locally
 codex login --device-auth      # Device-auth flow for remote/headless environments

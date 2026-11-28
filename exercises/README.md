@@ -35,11 +35,11 @@ Each exercise directory contains:
 - [`starter/`](./starter/) - Initial code to work with (most exercises)
 - `AGENTS.md` - Project context for Codex (most exercises)
 
-Note: These are hands-on exercises where you build the solution using Codex. Reference implementations are not provided—the goal is to practice using Codex to generate and refactor code.
+Note: These are hands-on exercises where you build the solution using Codex. For Lab 3, work in `react-forms/starter/`. The parent directory contains a completed example.
 
 ## Recommended Order
 
-In class (about two hours of the five-hour workshop):
+In class (120–150 minutes of the five-hour workshop):
 
 1. **Lab 0** - Planning and Steering Warm-Up (interaction model, 15-20 min)
 2. **Lab 2** - Python Refactoring (code improvement, 45-60 min)

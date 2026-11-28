@@ -17,13 +17,13 @@ Context7 is a documentation MCP server. It commonly exposes tools like:
 
 | Tool | Purpose |
 |------|---------|
-| `resolve-library-id` | Converts a library name, such as `react-hook-form`, to a Context7 library ID |
+| `resolve-library-id` | Converts a library name, such as `pytest`, to a Context7 library ID |
 | `query-docs` | Fetches current documentation and code examples for that library |
 
 ## Prerequisites
 
 - Codex CLI installed and authenticated
-- Node.js 18+ with `npx` available
+- Node.js 20.18.1+ with `npx` available
 - Internet access
 
 Most Context7 setups work without an API key. If your Context7 account or
@@ -42,7 +42,15 @@ Verify the server is configured:
 codex mcp list
 ```
 
-Restart Codex after adding the server, then inspect the live session:
+From the training repository root, open a new session in your Lab 2 workspace:
+
+```bash
+cd exercises/python-refactoring/starter
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+codex
+```
+
+Inspect the live session:
 
 ```text
 /mcp
@@ -61,54 +69,34 @@ args = ["-y", "@upstash/context7-mcp"]
 When Codex starts, it launches the server as a subprocess, discovers the tools,
 and can call those tools when your prompt asks for current docs.
 
-## Step 2: Test a Documentation Query
-
-Start Codex and ask:
+## Step 2: Find the pytest documentation
 
 ```text
-Use context7 to look up the current react-hook-form docs. What does
-useForm return, and which return values matter for validation errors?
+Use Context7 to resolve pytest and look up its tmp_path fixture.
+Show the documentation source. What does each test receive, and
+how does the example write a file inside it?
 ```
 
-Observe:
+Watch for the library lookup and the documentation query. Open the source and
+identify the line that writes a file relative to the temporary directory.
 
-- Codex resolves the library name
-- Codex queries documentation before answering
-- The answer should be grounded in current API details
-
-## Step 3: Apply It to Lab 3
-
-```bash
-cd exercises/react-forms/starter
-codex
-```
-
-Prompt:
+## Step 3: Apply it to the Lab 2 loader
 
 ```text
-Use context7 to look up the current Zod and React Hook Form docs, then
-create a registration form schema with email, password, confirmPassword,
-username, and terms validation. Use the current APIs.
+Using that documentation, add one pytest test for load_and_process.
+Use tmp_path to write a new, valid JSON file with one inactive record
+followed by one active record. Assert that filter returns only the
+active record with its fields intact. Leave the implementation unchanged.
 ```
 
-Then ask Codex to verify the implementation:
+Run `python -m pytest -q` with the environment from Lab 2. Inspect the diff and
+identify what the temporary file lets you vary independently of the shared
+sample. You can also do this step with the original loader in a fresh checkout.
 
-```text
-Run the relevant tests and type checks. If there is a UI, tell me how to
-inspect it in the browser before accepting the diff.
-```
+## Optional: Try another library
 
-## Step 4: Try Other Libraries
-
-```text
-Use context7 to look up the current Spring Boot @RestController docs and
-summarize the recommended exception-handling approach.
-```
-
-```text
-Use context7 to find the current pytest fixtures documentation and show
-how to use tmp_path in a test.
-```
+For the React take-home, use Context7 to look up the Zod and React Hook Form
+versions in the starter. Ask how to validate a password confirmation field.
 
 ## Configuration Options
 
@@ -180,13 +168,13 @@ OpenAI developer products.
 - [ ] `/mcp` shows the server in an interactive session
 - [ ] Codex can resolve a library name to a Context7 ID
 - [ ] Codex can fetch documentation before generating code
-- [ ] You used current docs in at least one exercise prompt
+- [ ] Your file-based loader test passes and you can point to the pytest documentation you used
 
 ## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| Server fails to start | Check that `npx` is on your `PATH` and Node.js 18+ is installed |
+| Server fails to start | Check that `npx` is on your `PATH` and Node.js 20.18.1+ is installed |
 | Tools do not appear | Restart Codex after adding the server |
 | Tool call times out | Check network access and increase `tool_timeout_sec` |
 | Auth fails | Use environment variables or `codex mcp login` for supported servers |

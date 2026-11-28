@@ -14,16 +14,48 @@ permissions, and verify the resulting code.
 cd exercises/plan-mode-warmup/starter
 ```
 
-Verify Python and pytest are available:
+Set up Python and pytest before class:
 
 ```bash
-python --version   # 3.9+
-pip install pytest # if not already installed
+python --version   # 3.11+
+python -m venv venv
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+python -m pip install pytest
 ```
 
-## Part 1: Ask for a Plan
+## Part 1: Establish the Baseline and Ask for a Plan (5 minutes)
 
-Start Codex:
+Run the existing tests first. All four should pass.
+
+```bash
+python -m pytest -q
+```
+
+Now check two cases outside that suite.
+
+```bash
+python -c "
+from inventory import remove_item, apply_discount, add_item
+inv = {}
+add_item(inv, 'Widget', 10, 100.0)
+
+try:
+    remove_item(inv, 'NonExistent')
+    print('remove_item: FIXED')
+except KeyError:
+    print('remove_item: STILL BROKEN')
+
+apply_discount(inv, 'Widget', 50)
+expected = 50.0
+actual = inv['Widget']['price']
+print(f'apply_discount: price={actual} expected={expected} result={actual == expected}')
+"
+```
+
+On the starter, removing a missing item raises `KeyError` and a 50% discount on
+$100 produces −$4,900. What did four passing tests actually establish?
+
+Start Codex in this directory.
 
 ```bash
 codex
@@ -45,39 +77,23 @@ Before approving the plan, check:
 - Does it include verification?
 - Is the scope small enough for this lab?
 
-Approve the plan, or reply with a correction before Codex edits.
+Leave the plan open here. In class, pause for the discussion of permissions and diffs.
 
-## Part 2: Verify the Fix
+## Part 2: Approve the Plan and Verify the Fix
 
-Run this quick smoke test:
-
-```bash
-python -c "
-from inventory import remove_item, apply_discount, add_item
-inv = {}
-add_item(inv, 'Widget', 10, 100.0)
-
-try:
-    remove_item(inv, 'NonExistent')
-    print('remove_item: FIXED')
-except KeyError:
-    print('remove_item: STILL BROKEN')
-
-apply_discount(inv, 'Widget', 50)
-expected = 50.0
-actual = inv['Widget']['price']
-print(f'apply_discount: price={actual} expected={expected} result={actual == expected}')
-"
-```
+Allow 10–15 minutes for Parts 2–5 together. Use `/permissions` to inspect the
+sandbox and approval settings. Correct or approve the plan, then repeat the two
+checks from Part 1 in your shell. Removing the missing item should succeed and
+the discounted price should be $50. Use `/diff` to inspect how Codex got there.
 
 ## Part 3: Steer a Running Task
 
 Ask Codex for a larger follow-up:
 
 ```text
-Add comprehensive tests to test_inventory.py. Cover all functions
-including remove_item, apply_discount, and restock. Include edge
-cases like empty inventory and negative quantities.
+Add regression tests to test_inventory.py for both bugs we just fixed.
+Check that removing a missing item leaves the inventory intact and
+that a 50% discount on a $100 item leaves its price at $50.
 ```
 
 While Codex is working, send a follow-up:
@@ -107,11 +123,7 @@ Try these slash commands inside Codex:
 | `/permissions` | View or adjust sandbox and approval settings |
 | `/diff` | Review pending file changes |
 | `/model` | Inspect or switch the active model |
-| `/fast` | Toggle faster output when available |
 | `/review` | Ask Codex to review the diff before you accept it |
-| `/mcp` | Inspect configured MCP servers |
-| `/skills` | Inspect available skills |
-| `/help` | See the commands available in your installed version |
 
 The exact command list can vary by Codex surface and installation. Use `/help`
 as the source of truth in the live session.

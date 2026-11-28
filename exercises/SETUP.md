@@ -20,27 +20,23 @@ exercises/
 
 ## Prerequisites
 
-### Required Software
-- Git
-- Node.js 18+ and npm
-- Python 3.9+
-- Java 17+ and Maven
-- Go 1.21+ (for microservices exercise)
-- Docker and Docker Compose
-- OpenAI Codex CLI installed and authenticated
+### In class
 
-### Verify Installation
+Bring Git, an authenticated Codex CLI, Python 3.11+ with pytest, and Node.js
+20.18.1+ with npm and npx for Context7. Lab 6 needs internet access.
+
 ```bash
-# Check Codex
 codex --version
-
-# Check other tools
-node --version
 python --version
-java --version
-go version
-docker --version
+node --version
+npx --version
 ```
+
+### Take-home
+
+Lab 1 uses Java 17+ and Maven. For the React starter use Node 22.13+ on the
+22.x line or a current 24.x LTS release. Lab 4 also uses Go, Docker, and Docker
+Compose. Start the following setup blocks from the `exercises/` directory.
 
 ## Setup Instructions
 
@@ -48,7 +44,9 @@ docker --version
 
 ```bash
 cd plan-mode-warmup/starter
-pip install pytest  # if not already installed
+python -m venv venv
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+python -m pip install pytest
 ```
 
 The starter includes:
@@ -74,7 +72,7 @@ The starter project includes:
 ### Lab 2: Python Refactoring
 
 ```bash
-cd python-refactoring
+cd python-refactoring/starter
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -82,21 +80,23 @@ pip install -r requirements.txt
 
 The starter includes:
 - `legacy_processor.py` - Poorly written code that needs refactoring
-- `requirements.txt` - All necessary Python packages
+- `sample_data.json` - Two active records and one inactive record
+- `requirements.txt` - pytest for the classroom checks
 
-**Your Task**: Use Codex to refactor the legacy code following modern Python best practices.
+**Your Task**: Capture the loader’s output with pytest, refactor its file handling, and rerun the same tests.
 
 ### Lab 3: React TypeScript Forms
 
 ```bash
-cd react-forms
-npm install
+cd react-forms/starter
+npm ci
+npm run type-check
 npm run dev
 ```
 
 The starter includes:
 - Vite + React + TypeScript setup
-- Tailwind CSS configured
+- Vitest for the tests you write during the lab
 - Basic App component with placeholder
 - All necessary dependencies
 
@@ -113,7 +113,7 @@ docker-compose up -d
 # Install dependencies for each service
 cd auth-service && npm install && cd ..
 cd order-service && pip install -r requirements.txt && cd ..
-cd notification-service && go mod download && cd ..
+cd notification-service && go mod download && go test ./... && cd ..
 cd analytics-service && mvn test && cd ..
 ```
 
@@ -134,6 +134,12 @@ This lab teaches you to create custom Codex skills. No starter code is needed—
 
 **Your Task**: Create a custom skill that generates conventional commit messages.
 
+### Labs 7 and 6
+
+Open the [hooks lab](hooks-guardrail/README.md) for the hook smoke test and
+dry run. For the [Context7 lab](mcp-context7/README.md), return to the Lab 2
+starter directory and reactivate its Python environment.
+
 ## Using Codex for Exercises
 
 ### Best Practices
@@ -149,7 +155,7 @@ This lab teaches you to create custom Codex skills. No starter code is needed—
 
 ```bash
 # Navigate to exercise
-cd java-spring-boot
+cd java-spring-boot/starter
 
 # Start Codex
 codex
@@ -159,7 +165,7 @@ codex
 
 # Review the generated code
 # Test the implementation
-./mvnw test
+mvn test
 
 # Iterate and improve
 "Add input validation and error handling to all endpoints"

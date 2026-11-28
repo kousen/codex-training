@@ -3,7 +3,9 @@
 ## Overview
 Building a production-ready user registration form with React, TypeScript, and modern best practices.
 
-## Technology Stack
+Students work in `starter/` using its own Vite, TypeScript, and Vitest setup. The completed app in this directory uses Jest.
+
+## Completed App Technology Stack
 - **Framework**: React 19.2
 - **Language**: TypeScript 5.9
 - **Build Tool**: Vite 8

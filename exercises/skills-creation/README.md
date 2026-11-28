@@ -155,20 +155,21 @@ Use lowercase, typically matching:
 
 ### Step 4: Test Your Skill
 
-1. Stage some changes in a Git repository:
-   ```bash
-   git add .
-   ```
+In a terminal, create a disposable repository with one staged file:
 
-2. Invoke the skill:
-   ```bash
-   $commit-gen
-   ```
+```bash
+cd "$(mktemp -d)"
+git init -q
+printf '%s\n' '# Inventory API' 'Run the inventory tests with python -m pytest.' > README.md
+git add README.md
+git diff --cached
+codex
+```
 
-3. Alternatively, test implicit invocation:
-   ```bash
-   Write a commit message for my staged changes
-   ```
+Inside this new Codex session, invoke `$commit-gen`. Compare its suggestion
+with the staged diff. A message such as `docs: document the inventory test command`
+describes the change. Then try implicit invocation: “Write a commit message for
+my staged changes.” Leave the file staged to compare both responses.
 
 ## Success Criteria
 
@@ -191,11 +192,12 @@ Use lowercase, typically matching:
 
 ### Project-Level Sharing
 
-Copy your skill to the project's `.agents/skills/` directory. Codex scans repo
+From the root of the project where you want to share it, copy your skill to the project's `.agents/skills/` directory. Codex scans repo
 skills from the current directory up to the repository root, so this is the
 right location for team-shared workflows.
 
 ```bash
+mkdir -p .agents/skills
 cp -r ~/.agents/skills/commit-gen .agents/skills/
 git add .agents/skills/commit-gen
 git commit -m "chore: add commit-gen skill for team"

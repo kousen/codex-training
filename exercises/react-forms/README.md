@@ -3,6 +3,10 @@
 ## Objective
 Use Codex to build a production-ready registration form with React, TypeScript, and modern form handling.
 
+From the repository root, run `cd exercises/react-forms/starter` and follow the
+[starter quick start](starter/README.md). The parent directory contains a
+completed example with a separate package and test suite.
+
 ## Requirements
 
 Build a registration system that includes:
@@ -36,7 +40,7 @@ Build a registration system that includes:
    - Local storage persistence
 
 5. **Testing**
-   - Unit tests with Jest
+   - Unit tests with Vitest
    - Component tests with React Testing Library
 
 6. **Performance**
@@ -49,7 +53,7 @@ Build a registration system that includes:
 
 ### Step 1: Project Setup
 ```
-Create a React TypeScript project with Vite, configure ESLint, Prettier, and Tailwind CSS
+Run the existing Vite starter and check the placeholder form. Configure ESLint, Prettier, and Tailwind CSS in the starter.
 ```
 
 ### Step 2: Form Schema
@@ -90,7 +94,7 @@ Implement form state persistence with Context API and local storage
 
 ### Step 9: Testing Suite
 ```
-Create comprehensive test suite with unit tests, integration tests, and accessibility tests
+Add Vitest unit, integration, and accessibility tests. Configure the matching coverage provider for npm run test:coverage.
 ```
 
 ### Step 10: Browser Verification
@@ -123,13 +127,13 @@ structure like the one above.
 
 ## Technologies
 
-- React 18
+- React 19
 - TypeScript 5
 - Vite
 - React Hook Form
 - Zod
 - Tailwind CSS
-- Jest + React Testing Library
+- Vitest + React Testing Library
 
 ## Form Features to Implement
 

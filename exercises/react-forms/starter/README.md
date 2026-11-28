@@ -21,9 +21,13 @@ Using Codex, implement a production-ready multi-step registration form:
 
 ## Quick Start
 
+Use Node.js 22.13+ on the 22.x line or a current 24.x LTS release.
+
 ```bash
 # Install dependencies
-npm install
+npm ci
+npm run type-check
+npm run build
 
 # Start development server
 npm run dev

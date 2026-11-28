@@ -139,7 +139,7 @@ Kousen IT, Inc.
 </div>
 </div>
 
-Each lab follows the section that teaches it. Instructions are in `exercises/`.
+Lab time totals 2–2½ hours. Cloud, enterprise policy, and troubleshooting are references for Q&A.
 
 ---
 
@@ -312,6 +312,18 @@ codex exec "generate a README"
 
 ---
 
+# Lab 0: Plan the Inventory Fix
+
+**5 minutes** · Open `exercises/plan-mode-warmup/README.md` and follow Part 1.
+
+1. Run the four starter tests, then try the missing-item and discount examples.
+2. Ask Codex for a plan that fixes both bugs and waits for your approval.
+3. Keep the plan open while we look at permissions and diffs.
+
+What did four passing tests actually establish?
+
+---
+
 # Key Bindings
 
 <v-clicks>
@@ -328,28 +340,17 @@ codex exec "generate a README"
 
 ---
 
-# Slash Commands
+# Five Commands for Lab 0
 
-<v-clicks>
+| Command | Try it in your inventory session |
+| --- | --- |
+| `/status` | Check which session and model you are using. |
+| `/permissions` | Inspect the sandbox and approval policy before editing. |
+| `/model` | See which models your account offers. |
+| `/diff` | Inspect what changed after the fix. |
+| `/review` | Ask for a second look at the patch. |
 
-- `/status` - Show session info & token usage (`/usage` for account analytics)
-- `/diff` - Review all pending changes
-- `/clear` - Clear screen or start fresh chat
-- `/save` - Save current session
-- `/help` - Show available commands
-- `/model` - Inspect or switch active model (accepts inline arguments)
-- `/config` - Search and change settings live (flags the ones needing a restart)
-- `/fast` - Toggle fast/standard mode
-- `/permissions` - Manage sandbox permissions
-- `/review` - Review changes without editing
-- `/mcp` - Inspect MCP servers (`/mcp login <name>` signs in without leaving the session)
-- `/presets` - Save and reuse prompts in ten numbered slots
-- `/skills` - Inspect available skills
-- `/plugins` - Inspect installed plugins
-- `/hooks` - Review, trust, or disable hooks
-- `/fork` and `/side` - Split work into separate threads where available
-
-</v-clicks>
+Use `/help` to explore the rest. We’ll use `/hooks` in Lab 7.
 
 ---
 
@@ -680,17 +681,15 @@ integration tests, or live documentation require it.
 
 ---
 
-# Lab 0: Planning and Steering Warm-Up
+# Lab 0: Approve, Steer, and Verify
 
-<v-clicks>
+**10–15 minutes** · Resume Part 2 in the same inventory session.
 
-- Objective: Practice planning, steering, permissions, and review commands
-- Timebox: 15–20 minutes
-- Workspace: `exercises/plan-mode-warmup`
-- Fix bugs in a small Python module while learning the interaction model
-- Practice `/status`, `/permissions`, `/diff`, `/model`, `/review`
+1. Inspect `/permissions`, then approve or correct the plan.
+2. Repeat both bug checks. Ask for regression tests and steer the task.
+3. Run the tests and use `/diff` and `/review` to inspect the changes.
 
-</v-clicks>
+Which new assertion would have caught the original discount bug?
 
 ---
 
@@ -788,9 +787,9 @@ Closer files override earlier guidance when instructions conflict.
 
 <v-clicks>
 
-- Objective: Modernize legacy Python code with clean architecture and tests
+- Objective: Capture the JSON loader’s output in pytest, refactor it, and verify the diff
 - Timebox: 45–60 minutes
-- Workspace: `exercises/python-refactoring`
+- Workspace: `exercises/python-refactoring/starter`
 - Instructions: open `exercises/python-refactoring/README.md`
 
 </v-clicks>
@@ -1337,21 +1336,16 @@ An open protocol that connects AI tools to external data sources and services.
 
 # How MCP Works
 
-```mermaid
-sequenceDiagram
-    participant Codex
-    participant Server as MCP Server
-    participant Source as External Source
+**A documentation lookup over MCP**
 
-    Codex->>Server: Launch server process
-    Server-->>Codex: Here are my tools (discovery)
-    Note over Codex: User asks a question...
-    Codex->>Server: Call tool (e.g., query-docs)
-    Server->>Source: Fetch data
-    Source-->>Server: Return data
-    Server-->>Codex: Tool result
-    Note over Codex: Uses result in response
-```
+| Codex CLI | Message | Context7 server |
+| --- | :---: | --- |
+| Requests the available tools | → | Receives `tools/list` |
+| Reads tool names and input schemas | ← | Returns the tool list |
+| Calls `query-docs` with a library ID and question | → | Looks up matching documentation |
+| Uses the excerpts in its answer | ← | Returns excerpts and source links |
+
+For Lab 6, Codex resolves the pytest library ID before calling `query-docs`.
 
 ---
 
@@ -1480,22 +1474,16 @@ Context7 is an MCP server that fetches up-to-date library documentation.
 
 # Context7 in Action
 
-### Without Context7
+In the Lab 2 processor directory, ask:
 
-```
-Create a Zod schema for a registration form
-```
-
-Codex relies on training data — might use outdated syntax.
-
-### With Context7
-
-```
-Use context7 to look up the current Zod docs, then create
-a registration form schema with email and password validation
+```text
+Use Context7 to find the pytest documentation for tmp_path.
+Show the source and explain how to use the fixture to test
+load_and_process with a JSON file created by the test.
 ```
 
-Codex fetches live Zod documentation first, then writes code using the current API.
+Watch for the library lookup and documentation query. Check the cited example
+before asking Codex to write the test.
 
 ---
 
@@ -1569,8 +1557,8 @@ flowchart TB
 
 - Objective: Configure an MCP server and use live documentation in prompts
 - Timebox: 15–20 minutes
-- Pre-req: Node.js 18+ and internet access
-- Workspace: `exercises/mcp-context7/` (then apply to `exercises/react-forms/`)
+- Pre-req: Node.js 20.18.1+ with npx and internet access
+- Workspace: `exercises/python-refactoring/starter/` from Lab 2
 - Instructions: open `exercises/mcp-context7/README.md`
 
 </v-clicks>
@@ -1752,23 +1740,23 @@ max_depth = 2
 
 ---
 
-# Codex Cloud
+# Codex Cloud (Reference)
 
-Run long tasks without tying up your terminal:
+Use your cloud environment ID for `ENV_ID` and the returned task ID for `TASK_ID`.
 
 ```bash
 # Launch a cloud task
-codex cloud exec "Refactor authentication module"
+codex cloud exec --env "$ENV_ID" "Refactor authentication module"
 
 # Check task status
-codex cloud status
+codex cloud status "$TASK_ID"
 
 # List running tasks
 codex cloud list
 
 # Inspect and apply results
-codex cloud diff
-codex cloud apply
+codex cloud diff "$TASK_ID"
+codex cloud apply "$TASK_ID"
 ```
 
 ---
@@ -1865,14 +1853,14 @@ Standalone desktop application for visual Codex workflows
 
 ---
 
-# Enterprise Features
+# Enterprise Features (Reference)
 
 <v-clicks>
 
 - **MDM Configuration** - Managed settings on macOS via MDM profiles
 - **Admin-scoped Skills** - Organization-wide skill deployment
 - **Requirements.toml** - Enforce policies across teams
-- **Zero Data Retention** - ZDR compliance with ChatGPT auth
+- **Retention** - Verify coverage for the workspace, surface, and features in use
 - **Audit Logging** - Track all agent actions
 
 </v-clicks>
@@ -1887,18 +1875,10 @@ Enforce organizational policies:
 # /etc/codex/requirements.toml (UNIX)
 # or via MDM (macOS)
 
-[sandbox]
 allowed_sandbox_modes = ["read-only", "workspace-write"]
-# Prevents danger-full-access
-
-[skills]
-admin_only = ["deploy-prod", "db-migrate"]
-
-[approval]
 allowed_approval_policies = ["on-request"]
-
-[web_search]
 allowed_web_search_modes = ["disabled", "cached"]
+
 ```
 
 ---
@@ -2020,7 +2000,7 @@ backgroundSize: cover
 
 </v-clicks>
 
-Note: You build the solution using Codex—no reference implementations provided!
+For Lab 3, build in `react-forms/starter/`. Compare your work with the completed app in the parent directory.
 
 ---
 
@@ -2043,7 +2023,7 @@ Note: You build the solution using Codex—no reference implementations provided
 
 - Objective: Ship a production-ready registration flow with React, TypeScript, and Zod
 - Timebox: 45–60 minutes
-- Workspace: `exercises/react-forms`
+- Workspace: `exercises/react-forms/starter`
 - Instructions: open `exercises/react-forms/README.md`
 
 </v-clicks>
@@ -2081,7 +2061,7 @@ image: https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0
 backgroundSize: cover
 ---
 
-# Troubleshooting
+# Troubleshooting (Reference)
 
 <div class="mt-20">
   <h2 class="text-4xl font-bold text-white bg-black bg-opacity-60 px-6 py-3 rounded-lg">
@@ -2303,7 +2283,7 @@ codex --strict-config                 # Fail fast on stale/unknown config keys
 ```bash
 codex mcp list                 # List MCP servers
 codex mcp login server-name    # OAuth login (or /mcp login <name> in a session)
-codex cloud exec "prompt"      # Launch a cloud task
+codex cloud exec --env "$ENV_ID" "prompt"      # Launch a cloud task
 codex cloud diff <task-id>     # Review cloud task changes
 codex cloud apply <task-id>    # Apply cloud task changes locally
 codex review --base main       # Review your branch against main

@@ -1,4 +1,4 @@
-"""Basic tests for inventory module — some are missing, some will fail."""
+"""Basic tests for inventory module — these pass before either bug is fixed."""
 from inventory import add_item, get_total_value, find_low_stock, generate_report
 
 

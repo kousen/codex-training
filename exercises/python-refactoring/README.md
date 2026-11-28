@@ -1,184 +1,62 @@
-# Lab 2: Python Code Refactoring
+# Lab 2: Refactor a JSON Loader
 
-## Objective
-Use Codex to refactor legacy Python code into modern, maintainable, and well-tested code.
+**45–60 minutes.** Use a characterization test to record what a legacy function
+does today. Then ask Codex to improve how it opens and reads a file. The same
+test must pass before and after the edit.
 
-## Starting Code
+## 1. Run the starter (10 minutes)
 
-Work inside the `starter/` directory for this lab (`cd starter`). The
-`starter/legacy_processor.py` file contains poorly written data processing code
-that needs significant improvement.
-
-## Refactoring Goals
-
-1. **Type Hints**
-   - Add comprehensive type hints using Python 3.9+ syntax
-   - Use typing module features (Optional, Union, List, Dict, etc.)
-   - Add mypy configuration
-
-2. **Code Structure**
-   - Apply SOLID principles
-   - Use design patterns where appropriate
-   - Separate concerns into modules
-
-3. **Error Handling**
-   - Replace generic exceptions with specific ones
-   - Add proper error messages
-   - Implement logging
-
-4. **Modern Python Features**
-   - Use dataclasses or Pydantic models
-   - Apply decorators for cross-cutting concerns
-   - Use context managers for resource handling
-
-5. **Testing**
-   - Create pytest test suite
-   - Achieve 100% code coverage
-   - Add property-based tests with Hypothesis
-   - Include fixtures and parameterized tests
-
-6. **Documentation**
-   - Add comprehensive docstrings (Google style)
-   - Create README with usage examples
-   - Generate API documentation with Sphinx
-
-7. **Code Quality**
-   - Configure and pass: black, isort, flake8, pylint
-   - Add pre-commit hooks
-   - Create Makefile for common tasks
-
-## Codex Prompts Progression
-
-### Step 1: Analyze Current Code
-```
-Analyze legacy_processor.py and create a refactoring plan identifying all issues and improvements needed
-```
-
-### Step 2: Add Type Hints
-```
-Add comprehensive type hints to all functions and classes using modern Python 3.9+ syntax
-```
-
-### Step 3: Restructure with Design Patterns
-```
-Refactor the calculator using the Strategy pattern and the data processor using Chain of Responsibility
-```
-
-### Step 4: Improve Error Handling
-```
-Replace all generic exceptions with custom exceptions and add proper error handling with logging
-```
-
-### Step 5: Modernize Code
-```
-Convert to use dataclasses, add decorators for validation, and implement context managers for file operations
-```
-
-### Step 6: Create Test Suite
-```
-Create comprehensive pytest test suite with fixtures, parameterized tests, and property-based tests using Hypothesis
-```
-
-### Step 7: Add Documentation
-```
-Add Google-style docstrings to all functions and classes, create usage examples
-```
-
-### Step 8: Setup Code Quality Tools
-```
-Configure black, isort, flake8, pylint, and mypy with appropriate settings. Add pre-commit hooks
-```
-
-### Step 9: Create Build System
-```
-Create a Makefile with targets for format, lint, test, coverage, and docs
-```
-
-### Step 10: Package for Distribution
-```
-Create setup.py and pyproject.toml for proper Python packaging with all dependencies
-```
-
-## Legacy Code Issues to Fix
-
-1. No type hints
-2. Poor naming conventions
-3. No error handling
-4. Tightly coupled code
-5. No tests
-6. Magic numbers and strings
-7. No documentation
-8. Mixed responsibilities
-9. No input validation
-10. Resource leaks
-
-## Success Criteria
-
-- [ ] All functions have type hints
-- [ ] 100% test coverage
-- [ ] All linting tools pass
-- [ ] Documentation generated
-- [ ] Code follows PEP 8
-- [ ] No code smells
-- [ ] Performance improved
-- [ ] Memory leaks fixed
-
-## Advanced Challenges
-
-1. Add async/await support
-2. Implement caching with functools
-3. Add CLI with Click or Typer
-4. Create REST API with FastAPI
-5. Add performance profiling
-
-## Testing Your Refactored Code
+From the repository root, run:
 
 ```bash
-# Run tests
-pytest -v
-
-# Check coverage
-pytest --cov=src --cov-report=html
-
-# Run type checking
-mypy src/
-
-# Run linting
-flake8 src/
-pylint src/
-
-# Format code
-black src/
-isort src/
-
-# Run all checks
-make all
+cd exercises/python-refactoring/starter
+python -m venv venv
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -c "from legacy_processor import load_and_process; print(load_and_process('sample_data.json', 'filter'))"
 ```
 
-## Configuration Files to Create
+Open `sample_data.json` and compare the three inputs to the output. You should
+get Ada (ID 1) and Lin (ID 3), in that order, with their original fields.
+Grace is inactive. This command exercises the loader directly. The module’s
+legacy `main()` expects a separate file under `/tmp`.
 
-### pyproject.toml
-```toml
-[tool.black]
-line-length = 88
-target-version = ['py39']
+## 2. Capture the current behavior (10–15 minutes)
 
-[tool.isort]
-profile = "black"
+Start `codex` in `starter/`. Ask:
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
+```text
+Read the lab AGENTS.md, legacy_processor.py, and sample_data.json.
+Write pytest tests for load_and_process. Assert the two full records
+returned by filter, in order. Also capture what the loader returns
+for a missing file and malformed JSON. Only edit the tests in this step.
 ```
 
-### .pre-commit-config.yaml
-```yaml
-repos:
-  - repo: https://github.com/psf/black
-    rev: 23.1.0
-    hooks:
-      - id: black
-  - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
-    hooks:
-      - id: isort
+Run `python -m pytest -q`. Read the assertions before continuing. Both error
+cases currently return an empty list. Would a test that checked only the
+number of records catch an accidental change to a name or the output order?
+
+## 3. Refactor the loader (15–20 minutes)
+
+```text
+Refactor load_and_process so the file closes even if JSON parsing fails.
+Keep the function signature and its existing results. Leave the processing
+modes and other functions alone. Explain the scope of the change first.
 ```
+
+Run the same tests. Inspect `/diff` and check the exception path as well as
+the normal path. If Codex changes a test to make the refactor pass, ask it to
+explain the behavior change and restore the original assertion.
+
+## 4. Review with a partner (10–15 minutes)
+
+Show the input, the test that captures the output, and the change that closes
+the file on error. Name one behavior you preserved that you might choose to
+change in a separate task. Keep this directory for the Context7 lab.
+
+## Take-home extensions
+
+Choose one goal for a separate change: add type checking to the processor,
+document its public functions with Sphinx, or package it with a
+`pyproject.toml`. Decide how you will verify that change before asking Codex
+to implement it.

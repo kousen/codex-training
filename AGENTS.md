@@ -25,14 +25,14 @@ This repository contains training materials for a 5-hour hands-on workshop on Op
 
 - **Slides**: Slidev (Vue-based presentation framework)
 - **Lab 1**: Java 17, Spring Boot 3.2, Maven
-- **Lab 2**: Python 3.11+, pytest, mypy
-- **Lab 3**: React 18, TypeScript, Vite, React Hook Form, Zod
+- **Lab 2**: Python 3.11+, pytest
+- **Lab 3**: React 19, TypeScript, Vite, React Hook Form, Zod
 - **Lab 4**: Docker, RabbitMQ, PostgreSQL, MongoDB
 - **Lab 5**: Codex Skills (SKILL.md format)
 - **Lab 6**: MCP Servers (Context7, live documentation)
 - **Lab 7**: Hooks (`PreToolUse` guardrail in Python)
 
-In class: Labs 0, 2, 5, 7, 6, each placed in `slides.md` after the section it exercises. Take-home: Labs 1, 3, 4.
+In class: Labs 0, 2, 5, 7, 6, with Lab 0 split between planning and verifying a fix. Lab 6 reuses the Lab 2 processor. Take-home: Labs 1, 3, 4.
 
 ## Important Notes
 
@@ -71,5 +71,5 @@ slidev export slides.md --output exports/slides.pdf --format pdf
 
 # Run specific exercise
 cd exercises/java-spring-boot/starter
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
