@@ -14,7 +14,8 @@ exercises/
 ├── react-forms/           # Lab 3: Frontend Development
 ├── microservices/         # Lab 4: Distributed Systems
 ├── skills-creation/       # Lab 5: Custom Codex Skills
-└── mcp-context7/          # Lab 6: Current docs through MCP
+├── mcp-context7/          # Lab 6: Current docs through MCP
+└── hooks-guardrail/       # Lab 7: PreToolUse hook that blocks force pushes
 ```
 
 ## Prerequisites

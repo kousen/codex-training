@@ -4,11 +4,9 @@
 # Project-scoped config can also live in .codex/config.toml for trusted projects.
 
 # Model configuration
-# gpt-6.2-sol is the current default (gpt-6.2-astra is the most capable,
-# gpt-6.1-terra targets visual work and computer use, gpt-6-luna is fast).
-# gpt-6.1-sol and gpt-6-astra/sol are previous models; gpt-5.6-sol and
-# gpt-5.6-terra retire December 23, 2026.
-model = "gpt-6.2-sol"
+# Leave `model` unset to use your account's current default.
+# Run `codex debug models` to see your catalog, and pin one only when you need to:
+# model = "<name-from-your-catalog>"
 model_provider = "openai"
 model_reasoning_effort = "medium"  # low, medium, high, xhigh, max, ultra ("minimal" is legacy)
 model_verbosity = "medium"         # low, medium, high

@@ -117,6 +117,8 @@ lerna-debug.log*
 
 # Codex/AI specific
 .codex/
+# Lab 7 ships a project-level hooks.json on purpose
+!exercises/hooks-guardrail/.codex/
 *.codex.log
 AGENTS-local.md
 .mcp.json

@@ -10,7 +10,7 @@ This 5-hour hands-on workshop covers installation, authentication, safe agent wo
 
 - 🚀 **Installation & Setup**: CLI, app, IDE, ChatGPT login, and API-key authentication
 - 🛡️ **Safety & Security**: Sandbox modes, approval policies, trusted projects, and reviews
-- 🎯 **Core Features**: AGENTS.md guidance, custom prompts, profiles, and session resumption
+- 🎯 **Core Features**: AGENTS.md guidance, skills, hooks, profiles, and session resumption
 - ⚡ **Agent Skills**: Reusable workflow bundles with scripts, references, and assets
 - 🔧 **Advanced Capabilities**: MCP integration, Codex Cloud, local OSS models, and CI/CD workflows
 - 💻 **Practical Skills**: Real-world exercises in Java, Python, and TypeScript
@@ -26,7 +26,7 @@ This 5-hour hands-on workshop covers installation, authentication, safe agent wo
 
 ```
 codex-training/
-├── slides.md                     # Slidev presentation (160+ slides)
+├── slides.md                     # Slidev presentation (about 150 slides)
 ├── exercises/                    # Hands-on labs with starter code
 │   ├── plan-mode-warmup/        # Lab 0: Plan mode and steering warm-up
 │   ├── java-spring-boot/        # Lab 1: Spring Boot REST API
@@ -34,11 +34,12 @@ codex-training/
 │   ├── react-forms/             # Lab 3: React TypeScript forms
 │   ├── microservices/           # Lab 4: Multi-language microservices
 │   ├── skills-creation/         # Lab 5: Create custom Codex skills
-│   └── mcp-context7/            # Lab 6: Connect current docs through MCP
+│   ├── mcp-context7/            # Lab 6: Connect current docs through MCP
+│   └── hooks-guardrail/         # Lab 7: Block force pushes with a PreToolUse hook
 ├── config-examples/              # Sample configurations
 │   ├── basic-config.toml        # Minimal setup for beginners
 │   └── advanced-config.toml     # Full features with MCP, profiles
-├── prompts/                      # Custom prompt templates
+├── prompts/                      # Custom prompt templates (deprecated; migrate to skills)
 │   └── *.md                     # security-audit, test-gen, etc.
 ├── docs/                         # Reference documentation
 │   ├── TROUBLESHOOTING.md       # Common issues and solutions
@@ -107,6 +108,9 @@ Every push to `main` that touches `slides.md` rebuilds the deck twice, via the w
 
 ## Exercises
 
+The five-hour workshop runs Labs 0, 2, 5, 7 and 6 in class, each straight after
+the section that teaches it. Labs 1, 3 and 4 are take-home practice.
+
 ### Lab 0: Planning and Steering Warm-Up
 Learn the current Codex interaction model before the larger labs:
 - Ask Codex to propose a plan before editing
@@ -167,13 +171,21 @@ Connect Codex to current library documentation:
 
 **Time**: 15-20 minutes
 
+### Lab 7: Hooks Guardrail
+Write a `PreToolUse` hook that blocks `git push --force`:
+- Test the hook script by hand with a sample event
+- Review and trust the hook with `/hooks`
+- Watch Codex get blocked, then extend the rule
+
+**Time**: 15-20 minutes
+
 ## Key Codex Features Covered
 
 ### Core Features
 - ✅ Terminal UI navigation
 - ✅ Sandbox modes and approval policies
 - ✅ Project memory with AGENTS.md
-- ✅ Custom prompts and profiles
+- ✅ Profiles, skills, and hooks
 - ✅ Session management and resumption
 
 ### Agent Skills
@@ -221,7 +233,7 @@ codex update                   # Update the CLI
 # Configuration
 codex --profile development    # Use specific profile
 codex --sandbox read-only      # Set sandbox mode
-codex --model gpt-6.2-sol      # Pin a model (/model or codex debug models lists your catalog)
+codex --model <name>           # Pin a model (/model or codex debug models lists your catalog)
 codex --strict-config          # Fail fast on stale/unknown config keys
 codex --search "latest docs"   # Enable live web search for that run
 
@@ -289,4 +301,4 @@ This training material is licensed under the MIT License. See [LICENSE](./LICENS
 
 ---
 
-**Ready to start?** Navigate to the [exercises](./exercises/) directory and begin with Lab 1!
+**Ready to start?** Navigate to the [exercises](./exercises/) directory and begin with Lab 0!

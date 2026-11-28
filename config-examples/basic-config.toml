@@ -5,11 +5,9 @@
 # See advanced-config.toml for all available options.
 
 # Model Selection
-# gpt-6.2-sol is the current default (gpt-6.2-astra is the most capable;
-# gpt-6-luna is the fast option). gpt-6.1-sol and gpt-6-astra/sol are previous
-# models; gpt-5.6-sol and gpt-5.6-terra retire December 23, 2026.
-# Run `codex debug models` to see your catalog.
-model = "gpt-6.2-sol"
+# Leave `model` unset to use your account's current default.
+# Run `codex debug models` to see your catalog, and pin one only when you need to:
+# model = "<name-from-your-catalog>"
 
 # Security Settings
 # on-request: Ask before risky actions (recommended for beginners)

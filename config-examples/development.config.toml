@@ -1,6 +1,6 @@
 # Profile: development — everyday coding
 # Install: cp development.config.toml ~/.codex/   Use: codex --profile development
-model = "gpt-6.2-sol"
+# No `model` line: this profile uses your account's current default.
 model_reasoning_effort = "medium"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"

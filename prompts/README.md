@@ -2,6 +2,10 @@
 
 This directory contains custom prompt templates for use with OpenAI Codex CLI.
 
+> **Deprecated upstream.** The official Codex docs now say "Custom prompts are
+> deprecated. Use skills." These templates still work as starting points; see
+> the migration section below to turn one into a skill.
+
 ## Installation
 
 Copy these files to your Codex prompts directory:

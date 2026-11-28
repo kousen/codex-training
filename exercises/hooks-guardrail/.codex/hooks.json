@@ -1,0 +1,17 @@
+{
+  "description": "Lab 7: block force pushes before Codex runs them.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/exercises/hooks-guardrail/hooks/block_force_push.py\"",
+            "statusMessage": "Checking for force pushes"
+          }
+        ]
+      }
+    ]
+  }
+}

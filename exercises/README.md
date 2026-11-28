@@ -25,6 +25,9 @@ This directory contains hands-on exercises for learning OpenAI Codex.
 ### Lab 6: MCP Servers
 - [`mcp-context7/`](./mcp-context7/) - Connect Codex to live library documentation via MCP
 
+### Lab 7: Hooks
+- [`hooks-guardrail/`](./hooks-guardrail/) - Block force pushes with a `PreToolUse` hook (15 min)
+
 ## Getting Started
 
 Each exercise directory contains:
@@ -36,13 +39,19 @@ Note: These are hands-on exercises where you build the solution using Codex. Ref
 
 ## Recommended Order
 
-0. **Lab 0** - Planning and Steering Warm-Up (interaction model, 15 min)
-1. **Lab 1** - Java Spring Boot (generation)
-2. **Lab 2** - Python Refactoring (code improvement)
-3. **Lab 3** - React Forms (frontend development)
-4. **Lab 4** - Microservices (multi-language, advanced)
-5. **Lab 5** - Skills Creation (extending Codex)
-6. **Lab 6** - MCP Servers (connecting external data sources)
+In class (about two hours of the five-hour workshop):
+
+1. **Lab 0** - Planning and Steering Warm-Up (interaction model, 15-20 min)
+2. **Lab 2** - Python Refactoring (code improvement, 45-60 min)
+3. **Lab 5** - Skills Creation (extending Codex, 30 min)
+4. **Lab 7** - Hooks Guardrail (lifecycle hooks, 15-20 min)
+5. **Lab 6** - MCP Servers (connecting external data sources, 15-20 min)
+
+Take-home practice:
+
+- **Lab 1** - Java Spring Boot (generation, 60-90 min)
+- **Lab 3** - React Forms (frontend development, 45-60 min)
+- **Lab 4** - Microservices (multi-language, advanced, 90-120 min)
 
 ## Using Codex for Exercises
 

@@ -13,7 +13,7 @@ This repository contains training materials for a 5-hour hands-on workshop on Op
 
 | File | Purpose |
 |------|---------|
-| `slides.md` | Main Slidev presentation (160+ slides) |
+| `slides.md` | Main Slidev presentation (about 150 slides) |
 | `exercises/*/README.md` | Lab instructions for each exercise |
 | `exercises/*/starter/` | Starting code for students |
 | `exercises/*/AGENTS.md` | Project context for Codex |
@@ -30,6 +30,9 @@ This repository contains training materials for a 5-hour hands-on workshop on Op
 - **Lab 4**: Docker, RabbitMQ, PostgreSQL, MongoDB
 - **Lab 5**: Codex Skills (SKILL.md format)
 - **Lab 6**: MCP Servers (Context7, live documentation)
+- **Lab 7**: Hooks (`PreToolUse` guardrail in Python)
+
+In class: Labs 0, 2, 5, 7, 6, each placed in `slides.md` after the section it exercises. Take-home: Labs 1, 3, 4.
 
 ## Important Notes
 

@@ -23,8 +23,9 @@ and sandbox settings for the workflow.
 
 ### Most Students
 
+Leave `model` unset so Codex uses your account's current default:
+
 ```toml
-model = "gpt-6.2-sol"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 web_search = "cached"
@@ -124,7 +125,8 @@ Example profile:
 ```toml
 # ~/.codex/local.config.toml
 model_provider = "ollama"
-model = "qwen2.5-coder:32b"
+model = "qwen3.8:27b"
+model_context_window = 65536   # Codex has no metadata for local models
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 web_search = "disabled"

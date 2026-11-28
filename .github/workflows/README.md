@@ -34,7 +34,7 @@ paths:
   # Add your extensions
 
 # Use different model
---model gpt-6.2-sol  # More thorough
+--model <name-from-your-catalog>  # e.g. a more capable model for thorough reviews
 --model gpt-6-luna   # Faster, cheaper
 ```
 

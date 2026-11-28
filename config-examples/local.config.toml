@@ -1,9 +1,12 @@
 # Profile: local — open-weights model via Ollama
 # Install: cp local.config.toml ~/.codex/   Use: codex --profile local
-# Pull the model first (ollama pull qwen2.5-coder:32b) or change `model` to one from `ollama list`.
+# Pull the model first (ollama pull qwen3.8:27b) or change `model` to one from `ollama list`.
 # Adding --oss replaces `model` with the provider's default.
 model_provider = "ollama"
-model = "qwen2.5-coder:32b"
+model = "qwen3.8:27b"
+# Codex has no built-in metadata for local models, so state the context window.
+# Without it, a first prompt failed here with a context-length error.
+model_context_window = 65536
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 web_search = "disabled"
