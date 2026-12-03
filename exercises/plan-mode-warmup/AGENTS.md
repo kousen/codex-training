@@ -16,3 +16,4 @@ A simple Python inventory management module used for learning Codex interaction 
 - pytest for testing
 - Type hints encouraged
 - Google-style docstrings
+- Cover at least 80% of all new code with tests.
