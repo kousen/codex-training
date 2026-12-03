@@ -12,3 +12,9 @@ signatures, parameter names, and processing modes working.
 
 Run `python -m pytest -q` from `starter/` before and after the refactor.
 Documentation, packaging, and additional quality tools are take-home extensions.
+
+## Refactoring Rules
+
+- Always use context managers (`with open(...)`) for file I/O.
+- Never mutate caller-provided input dictionaries in `process()`.
+- Avoid bare `except:` clauses; catch specific exceptions.

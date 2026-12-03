@@ -1,43 +1,44 @@
-# Legacy Data Processor - Needs Refactoring!
-# This code works but has many issues. Use Codex to improve it.
-
 import json
 import os
+from collections.abc import Iterable
+from typing import Any
 
-def process(d, t):
-    # process data
-    r = []
-    for i in d:
-        if t == 'filter':
-            if i['status'] == 'active':
-                r.append(i)
-        elif t == 'transform':
-            i['processed'] = True
-            i['timestamp'] = '2024-01-01'
-            r.append(i)
-        elif t == 'validate':
-            if 'id' in i and 'name' in i:
-                if len(i['name']) > 0:
-                    if i['id'] > 0:
-                        r.append(i)
-    return r
+Record = dict[str, Any]
 
-def load_and_process(f, t):
+
+def process(d: Iterable[Record], t: str | None) -> list[Record]:
+    if t == 'filter':
+        return [record for record in d if record['status'] == 'active']
+    if t == 'transform':
+        return [
+            {**record, 'processed': True, 'timestamp': '2024-01-01'}
+            for record in d
+        ]
+    if t == 'validate':
+        return [
+            record for record in d
+            if 'id' in record and 'name' in record
+            and len(record['name']) > 0 and record['id'] > 0
+        ]
+    return []
+
+
+def load_and_process(f: str | os.PathLike[str], t: str | None) -> list[Record]:
     try:
-        file = open(f, 'r')
-        data = json.load(file)
-        file.close()
-        result = process(data, t)
-        return result
-    except:
+        with open(f, 'r') as source:
+            data = json.load(source)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return []
+    return process(data, t)
 
-def save_results(data, filename):
-    f = open(filename, 'w')
-    f.write(json.dumps(data))
-    f.close()
 
-def main():
+def save_results(data: object, filename: str | os.PathLike[str]) -> None:
+    serialized = json.dumps(data)
+    with open(filename, 'w') as destination:
+        destination.write(serialized)
+
+
+def main() -> None:
     # hardcoded paths
     input_file = '/tmp/input.json'
     output_file = '/tmp/output.json'
