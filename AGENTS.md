@@ -51,8 +51,8 @@ In class: Labs 1–5 (about 2 hours total). Take-home: Labs 6–8.
 brew install --cask codex  # NOT 'brew install codex'
 ```
 
-### Exercise Vulnerabilities
-The Dependabot alerts for this repo are **intentional** - they exist in the exercise starter code so students can practice fixing them with Codex.
+### Dependency Alerts
+Dependabot alerts are not part of any lab - fix them (merge the Dependabot PR, or add an npm `overrides` entry for transitive packages) rather than leaving them open. Run the affected project's tests and build before merging.
 
 ## When Modifying
 
