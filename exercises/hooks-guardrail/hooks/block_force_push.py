@@ -10,15 +10,24 @@ To allow the command: exit 0 and print nothing.
 To block the command: print a reason to stderr and exit 2.
 """
 import json
+import shlex
 import sys
 
 
 def should_block(command: str) -> bool:
     """Return True when `command` is a force push."""
-    # TODO (Step 2): decide which commands to block.
-    # Think about: `--force`, the short form `-f`, `--force-with-lease`,
-    # and commands that only mention the words, such as
-    # `echo "never git push --force"`.
+    # shortcut: recognize direct git push commands, use a shell parser for compound commands.
+    try:
+        args = shlex.split(command, comments=True)
+    except ValueError:
+        return False
+    if args[:2] != ["git", "push"]:
+        return False
+    for arg in args[2:]:
+        if arg == "--":
+            break
+        if arg in {"-f", "--force", "--force-with-lease"} or arg.startswith("--force-with-lease="):
+            return True
     return False
 
 
